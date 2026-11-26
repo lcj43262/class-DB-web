@@ -1,13 +1,4 @@
-.doctor-workspace, .doctor-page {
-    --green: #275f75;
-    --green-dark: #19465b;
-    --green-pale: #edf4f7;
-    --ink: #293c48;
-    --muted: #74818b;
-    --line: #dee5e9;
-    --surface: #f5f7f9;
-}
-.doctor-workspace { background: #f1f4f6; }
+.doctor-workspace, .patient-workspace { background: #f1f4f6; }
 .workspace-header { min-height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 0 32px; background: #fff; border-bottom: 1px solid var(--line); }
 .workspace-brand a { display: flex; align-items: center; gap: 13px; color: var(--ink); font-size: 21px; font-weight: 600; letter-spacing: 1px; text-decoration: none; }
 .workspace-brand small { display: inline-block; margin-left: 21px; padding-left: 21px; border-left: 1px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 400; letter-spacing: 0; }

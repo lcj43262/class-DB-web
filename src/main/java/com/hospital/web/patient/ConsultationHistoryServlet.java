@@ -1,6 +1,7 @@
 package com.hospital.web.patient;
 
 import com.hospital.model.view.ConsultationSummary;
+import com.hospital.model.entity.Patient;
 import com.hospital.service.ConsultationService;
 import com.hospital.service.PatientService;
 
@@ -9,6 +10,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.sql.Date;
 import java.text.ParseException;
@@ -19,10 +21,19 @@ import java.util.List;
 public class ConsultationHistoryServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        System.out.println("患者查看就诊记录get");
-        String idCardNumber = (String) request.getSession().getAttribute("username");
-
-        Integer patientId = new PatientService().getByIdCardNumber(idCardNumber).getPatientId();
+        HttpSession session = request.getSession(false);
+        String idCardNumber = session == null ? null : (String) session.getAttribute("username");
+        if (session == null || !"1".equals(session.getAttribute("identity"))
+                || idCardNumber == null || idCardNumber.trim().isEmpty()) {
+            response.sendRedirect(request.getContextPath() + "/login.jsp?requiredRole=patient");
+            return;
+        }
+        Patient patient = new PatientService().getByIdCardNumber(idCardNumber);
+        if (patient == null) {
+            response.sendRedirect(request.getContextPath() + "/login.jsp?requiredRole=patient");
+            return;
+        }
+        Integer patientId = patient.getPatientId();
         String doctorName = request.getParameter("doctorName");
         String dateStr = request.getParameter("date");
 

@@ -1,7 +1,7 @@
 (function () {
     'use strict';
     var frame = document.getElementById('service-frame');
-    var navigation = document.querySelectorAll('.patient-nav a');
+    var navigation = document.querySelectorAll('.workspace-sidebar nav a');
     var currentService = document.getElementById('current-service');
     var observer;
 
@@ -10,6 +10,10 @@
         var page = frame.contentDocument;
         if (!page || !page.body) return;
         var location = frame.contentWindow.location;
+        if (location.pathname.endsWith('/login.jsp')) {
+            window.location.replace(location.href);
+            return;
+        }
         var service = page.querySelector('[data-patient-service]');
         var activeLink;
         navigation.forEach(function (link) {
@@ -22,11 +26,11 @@
                 link.removeAttribute('aria-current');
             }
         });
-        var title = activeLink ? activeLink.textContent : page.title;
+        var title = activeLink ? activeLink.textContent.trim() : page.title;
         frame.title = title;
         currentService.textContent = title;
         function resizeFrame() {
-            frame.style.height = Math.max(640, page.body.scrollHeight) + 'px';
+            frame.style.height = Math.max(680, page.body.scrollHeight) + 'px';
         }
         resizeFrame();
         if (window.ResizeObserver) {

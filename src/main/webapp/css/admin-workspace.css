@@ -1,12 +1,3 @@
-.admin-workspace, .management-page {
-    --green: #285b70;
-    --green-dark: #19485d;
-    --green-pale: #edf3f6;
-    --ink: #293c48;
-    --muted: #74818b;
-    --line: #dfe6ea;
-    --surface: #f5f7f9;
-}
 .admin-workspace { background: #f1f4f6; }
 .management-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 78px; padding: 0 30px; background: #fff; border-bottom: 1px solid var(--line); }
 .management-brand { display: flex; align-items: center; gap: 13px; font-size: 21px; font-weight: 600; color: var(--ink); letter-spacing: 1px; }
