@@ -33,4 +33,3 @@ public class AppointmentListServlet extends HttpServlet {
         request.getRequestDispatcher("/appointmentList.jsp").forward(request,response);
     }
 }
-

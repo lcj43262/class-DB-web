@@ -22,4 +22,3 @@ public class LogoutServlet extends HttpServlet {
         response.sendRedirect(request.getContextPath() + "/index.jsp"); // 重定向到网站的根路径或其他适当的页面
     }
 }
-
