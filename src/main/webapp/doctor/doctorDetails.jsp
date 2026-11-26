@@ -2,8 +2,8 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html><html lang="zh-CN">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>个人资料 · 医生工作台</title><link rel="stylesheet" href="${pageContext.request.contextPath}/css/portal.css"><link rel="stylesheet" href="${pageContext.request.contextPath}/css/doctor-workspace.css"><script src="${pageContext.request.contextPath}/js/doctor-account.js" defer></script></head>
-<body class="doctor-page"><main class="clinical-page" data-doctor-service="profile">
-    <header class="clinical-heading"><div><p class="clinical-eyebrow">账户管理</p><h1>个人资料</h1><p>维护联系方式、头像与专业介绍。</p></div></header>
+<body class="doctor-page"><main class="directory-page directory-page--embedded clinical-page" data-doctor-service="profile">
+    <header class="directory-heading"><h1 class="page-heading">个人资料</h1><p>维护联系方式、头像与专业介绍。</p></header>
     <form id="doctor-account-form" class="doctor-account-form" data-kind="profile" data-saved="${doctorProfileSaved == true}" method="post" enctype="multipart/form-data" action="${pageContext.request.contextPath}/backend/updateDoctorDetailsServlet">
         <input type="hidden" name="avatar" value="<c:out value='${doctorBack.avatar}'/>">
         <section class="doctor-account-section"><h2 class="section-heading">基本信息</h2><div class="settings-fields"><label class="field" for="doctor-name"><span class="field-label">姓名</span><input class="form-control" id="doctor-name" value="<c:out value='${doctorBack.name}'/>" readonly></label><label class="field" for="doctor-job"><span class="field-label">医生工号</span><input class="form-control" id="doctor-job" name="jobNumber" value="<c:out value='${doctorBack.jobNumber}'/>" readonly></label></div><p class="field-note">姓名、工号、科室及职称由管理员维护。</p>

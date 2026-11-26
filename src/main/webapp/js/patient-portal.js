@@ -1,7 +1,7 @@
 (function () {
     'use strict';
     var frame = document.getElementById('service-frame');
-    var navigation = document.querySelectorAll('.patient-nav a');
+    var navigation = document.querySelectorAll('.portal-nav a');
     var currentService = document.getElementById('current-service');
     var observer;
 

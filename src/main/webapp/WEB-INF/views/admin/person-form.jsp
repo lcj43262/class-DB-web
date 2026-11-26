@@ -16,8 +16,9 @@
     <script src="${pageContext.request.contextPath}/js/admin-people.js" defer></script>
 </head>
 <body class="management-page">
-<main class="people-page" data-admin-section="${isDoctor ? 'doctors' : 'patients'}">
-    <header class="people-heading"><div><p class="people-eyebrow">人员管理 / ${personLabel}管理</p><h1>${editing ? '编辑' : '新增'}${personLabel}</h1><p>请核对基本资料与账户信息后保存。</p></div><a href="${pageContext.request.contextPath}/admin/${routePrefix}Management">← 返回列表</a></header>
+<main class="directory-page directory-page--embedded people-page" data-admin-section="${isDoctor ? 'doctors' : 'patients'}">
+    <header class="directory-heading"><h1 class="page-heading">${editing ? '编辑' : '新增'}${personLabel}</h1><p>请核对基本资料与账户信息后保存。</p></header>
+    <div class="page-actions"><a href="${pageContext.request.contextPath}/admin/${routePrefix}Management">返回列表</a></div>
     <c:choose><c:when test="${editing and empty person}"><div class="empty-state"><h2>人员资料不存在</h2><p>请返回列表重新选择。</p></div></c:when><c:otherwise>
     <form id="person-form" class="people-form" method="post" enctype="multipart/form-data" action="${pageContext.request.contextPath}/admin/${routePrefix}${editing ? 'Edit' : 'Add'}">
         <c:if test="${editing}"><input type="hidden" name="id" value="<c:out value='${id}'/>"></c:if>

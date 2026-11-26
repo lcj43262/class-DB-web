@@ -1,7 +1,7 @@
 (function () {
     'use strict';
     var frame = document.getElementById('doctor-frame');
-    var links = document.querySelectorAll('.workspace-sidebar nav a');
+    var links = document.querySelectorAll('.portal-nav a');
     var section = document.getElementById('workspace-section');
     var observer;
 
@@ -26,7 +26,7 @@
         section.textContent = title;
         frame.title = title;
         function resizeFrame() {
-            frame.style.height = Math.max(680, page.body.scrollHeight) + 'px';
+            frame.style.height = Math.max(640, page.body.scrollHeight) + 'px';
         }
         resizeFrame();
         if (window.ResizeObserver) {

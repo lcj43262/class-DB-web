@@ -4,8 +4,9 @@
 <c:set var="editing" value="${param.editing == 'true'}" /><jsp:useBean id="announcementNow" class="java.util.Date" />
 <!DOCTYPE html><html lang="zh-CN">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${editing ? '编辑' : '发布'}公告 · 管理中心</title><link rel="stylesheet" href="${pageContext.request.contextPath}/css/portal.css"><link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin-workspace.css"><script src="${pageContext.request.contextPath}/js/admin-configuration.js" defer></script></head>
-<body class="management-page"><main class="people-page" data-admin-section="announcements">
-    <header class="people-heading"><div><p class="people-eyebrow">信息发布 / 公告管理</p><h1>${editing ? '编辑' : '发布'}公告</h1><p>公告保存后将展示在患者端通知列表中。</p></div><a href="${pageContext.request.contextPath}/admin/announcementManagement">← 返回公告列表</a></header>
+<body class="management-page"><main class="directory-page directory-page--embedded people-page" data-admin-section="announcements">
+    <header class="directory-heading"><h1 class="page-heading">${editing ? '编辑' : '发布'}公告</h1><p>公告保存后将展示在患者端通知列表中。</p></header>
+    <div class="page-actions"><a href="${pageContext.request.contextPath}/admin/announcementManagement">返回公告列表</a></div>
     <c:choose><c:when test="${editing and empty announcement}"><div class="empty-state"><h2>公告不存在</h2><p>请返回列表重新选择。</p></div></c:when><c:otherwise>
     <form class="people-form configuration-form" action="${pageContext.request.contextPath}/admin/announcement${editing ? 'Edit' : 'Add'}" method="post">
         <c:if test="${editing}"><input type="hidden" name="id" value="${announcement.announcementId}"></c:if><fmt:formatDate var="publicationTime" value="${editing ? announcement.creation_time : announcementNow}" pattern="yyyy-MM-dd HH:mm:ss" /><input type="hidden" name="create_time" value="${publicationTime}">

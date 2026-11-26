@@ -12,8 +12,9 @@
     <script src="${pageContext.request.contextPath}/js/consultation-form.js" defer></script>
 </head>
 <body class="doctor-page">
-<main class="clinical-page" data-doctor-service="appointments">
-    <div class="clinical-heading"><div><p class="clinical-eyebrow">门诊接诊</p><h1>接诊与医嘱</h1><p>核对患者与预约信息，填写本次诊疗记录。</p></div><a class="clinical-action" href="${pageContext.request.contextPath}/appointmentList">← 返回预约列表</a></div>
+<main class="directory-page directory-page--embedded clinical-page" data-doctor-service="appointments">
+    <header class="directory-heading"><h1 class="page-heading">接诊与医嘱</h1><p>核对患者与预约信息，填写本次诊疗记录。</p></header>
+    <div class="page-actions"><a class="clinical-action" href="${pageContext.request.contextPath}/appointmentList">返回预约列表</a></div>
     <c:choose>
         <c:when test="${not empty selectedAppointment and selectedAppointment.status == 'booked'}">
             <section class="consultation-context" aria-label="本次预约信息"><dl><div><dt>患者姓名</dt><dd><c:out value="${patientNames[selectedAppointment.patientId]}" /></dd></div><div><dt>接诊医生</dt><dd><c:out value="${displayDoctors[selectedAppointment.doctorId].name}" /></dd></div><div><dt>预约编号</dt><dd>#${selectedAppointment.appointmentId}</dd></div><div><dt>预约时间</dt><dd><fmt:formatDate value="${selectedAppointment.appointmentDate}" pattern="yyyy-MM-dd HH:mm" /></dd></div></dl></section>

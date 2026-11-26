@@ -1,7 +1,7 @@
 (function () {
     'use strict';
     var frame = document.getElementById('management-frame');
-    var links = document.querySelectorAll('.management-sidebar nav a');
+    var links = document.querySelectorAll('.portal-nav a');
     var section = document.getElementById('management-section');
     var detail = document.getElementById('management-detail');
     var observer;
@@ -45,7 +45,7 @@
         detail.hidden = !labels[path];
         frame.title = labels[path] || section.textContent;
         function resizeFrame() {
-            frame.style.height = Math.max(680, page.body.scrollHeight) + 'px';
+            frame.style.height = Math.max(640, page.body.scrollHeight) + 'px';
         }
         resizeFrame();
         if (window.ResizeObserver) {

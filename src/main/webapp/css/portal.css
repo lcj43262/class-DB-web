@@ -94,6 +94,11 @@ h1, h2, p { margin-top: 0; }
 .directory-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; margin: 6px 0 22px; }
 .directory-heading .page-heading { margin: 0; }
 .directory-heading p { color: var(--muted); font-size: 13px; margin: 0; }
+.page-actions { display: flex; justify-content: flex-end; align-items: center; gap: 18px; margin: -4px 0 18px; }
+.portal-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.portal-table th { padding: 13px 14px; background: var(--surface); color: var(--muted); border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.portal-table td { padding: 18px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.portal-table tbody tr:hover { background: #fafcfb; }
 .directory-form { margin: 0; }
 .filter-panel { background: var(--surface); border: 1px solid var(--line); padding: 22px 24px 15px; }
 .filter-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr auto; align-items: end; gap: 18px; }
@@ -134,18 +139,20 @@ h1, h2, p { margin-top: 0; }
 .directory-note { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
 
 /* Patient services */
-.patient-portal { background: var(--surface); }
-.patient-header { background: #fff; border-bottom: 0; }
-.patient-header-label { color: var(--muted); font-size: 18px; padding-left: 26px; border-left: 1px solid var(--line); }
-.patient-nav { background: var(--green); }
-.patient-nav-inner { display: flex; }
-.patient-nav a { color: #fff; padding: 13px 29px; font-size: 15px; white-space: nowrap; }
-.patient-nav a:hover, .patient-nav a[aria-current="page"] { text-decoration: none; background: var(--green-dark); }
-.patient-main .breadcrumb { padding: 19px 0; }
-.patient-main .breadcrumb #current-service { margin: 0; color: #4e6356; }
-.patient-content { border: 1px solid var(--line); background: #fff; }
+.service-portal { background: var(--surface); }
+.portal-header { background: #fff; border-bottom: 0; }
+.portal-role-label { color: var(--muted); font-size: 18px; padding-left: 26px; border-left: 1px solid var(--line); }
+.portal-nav { background: var(--green); }
+.portal-nav-inner { display: flex; }
+.portal-nav a { color: #fff; padding: 13px 29px; font-size: 15px; white-space: nowrap; }
+.portal-nav a:hover, .portal-nav a[aria-current="page"] { text-decoration: none; background: var(--green-dark); }
+.portal-main .breadcrumb { padding: 19px 0; }
+.portal-main .breadcrumb .portal-current { margin: 0; color: #4e6356; }
+.portal-main .breadcrumb #management-detail { margin: 0; color: #4e6356; }
+.portal-main .breadcrumb #management-detail::before { content: "/"; margin: 0 10px; color: #a2aaa6; }
+.portal-content { border: 1px solid var(--line); background: #fff; }
 .service-frame { display: block; border: 0; width: 100%; min-height: 640px; }
-.patient-portal .site-footer { margin-top: 35px; background: #fff; }
+.service-portal .site-footer { margin-top: 35px; background: #fff; }
 .booking-steps { display: flex; list-style: none; padding: 0 0 20px; margin: 0 0 22px; border-bottom: 1px solid var(--line); gap: 40px; color: var(--muted); font-size: 13px; }
 .booking-steps li { display: flex; align-items: center; gap: 9px; }
 .booking-steps span { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; border: 1px solid #b7c9bd; border-radius: 50%; font-size: 12px; flex-shrink: 0; }
@@ -266,7 +273,7 @@ h1, h2, p { margin-top: 0; }
     .service-intro h1 { font-size: 29px; }
     .filter-row { grid-template-columns: 1fr 1fr; gap: 8px 18px; }
     .filter-actions { align-self: end; }
-    .patient-nav a { flex: 1; text-align: center; padding: 13px 15px; }
+    .portal-nav a { flex: 1; text-align: center; padding: 13px 15px; }
     .booking-steps { gap: 23px; }
     .schedule-row { grid-template-columns: 100px minmax(0, 1fr) 120px; gap: 18px; }
     .schedule-action { grid-column: 3; }
@@ -311,15 +318,15 @@ h1, h2, p { margin-top: 0; }
     .doctor-action .button { width: auto; min-height: 36px; padding: 5px 12px; }
     .pagination { justify-content: flex-start; }
     .pagination .page-status { flex-basis: 100%; margin-bottom: 5px; }
-    .patient-portal .utility-inner { flex-wrap: wrap; gap: 3px; }
-    .patient-portal .utility-inner > span { max-width: 100%; }
-    .patient-portal .utility-links { margin-left: auto; }
-    .patient-header .header-inner { padding-bottom: 17px; justify-content: space-between; }
-    .patient-header-label { font-size: 13px; padding-left: 10px; }
-    .patient-nav-inner { width: 100%; flex-wrap: wrap; }
-    .patient-nav a { flex: 0 0 33.333%; padding: 10px 6px; font-size: 14px; }
-    .patient-main { width: calc(100% - 20px); }
-    .patient-main .breadcrumb { padding: 12px 5px; }
+    .service-portal .utility-inner { flex-wrap: wrap; gap: 3px; }
+    .service-portal .utility-inner > span { max-width: 100%; }
+    .service-portal .utility-links { margin-left: auto; }
+    .portal-header .header-inner { padding-bottom: 17px; justify-content: space-between; }
+    .portal-role-label { font-size: 13px; padding-left: 10px; }
+    .portal-nav-inner { width: 100%; flex-wrap: wrap; }
+    .portal-nav a { flex: 0 0 33.333%; padding: 10px 6px; font-size: 14px; }
+    .portal-main { width: calc(100% - 20px); }
+    .portal-main .breadcrumb { padding: 12px 5px; }
     .booking-steps { gap: 12px; font-size: 11px; padding-bottom: 16px; margin-bottom: 16px; }
     .booking-steps li { align-items: start; gap: 6px; flex: 1; }
     .booking-steps span { width: 19px; height: 19px; font-size: 11px; }

@@ -1,0 +1,47 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:choose>
+    <c:when test="${portalRole == 'doctor'}"><c:set var="portalLabel" value="医生工作台" /><c:set var="portalHome" value="/doctor/doctorIndex.jsp" /></c:when>
+    <c:when test="${portalRole == 'admin'}"><c:set var="portalLabel" value="管理中心" /><c:set var="portalHome" value="/admin/adminIndex.jsp" /></c:when>
+    <c:otherwise><c:set var="portalLabel" value="患者服务" /><c:set var="portalHome" value="/patient/index.jsp" /></c:otherwise>
+</c:choose>
+<div class="utility-bar">
+    <div class="wrap utility-inner">
+        <span>门诊服务 · 出诊安排以科室实际排班为准</span>
+        <div class="utility-links"><span><c:out value="${sessionScope.name}" default="用户" />，您好</span><a href="${pageContext.request.contextPath}/logout">退出登录</a></div>
+    </div>
+</div>
+<header class="site-header portal-header">
+    <div class="wrap header-inner">
+        <a class="brand" href="${pageContext.request.contextPath}${portalHome}"><span class="brand-mark" aria-hidden="true"></span><span><span class="brand-name">门诊服务平台</span><span class="brand-caption">预约挂号 / 就诊信息查询</span></span></a>
+        <span class="portal-role-label">${portalLabel}</span>
+    </div>
+    <nav class="portal-nav" aria-label="${portalLabel}导航">
+        <div class="wrap portal-nav-inner">
+            <c:choose>
+                <c:when test="${portalRole == 'doctor'}">
+                    <a href="${pageContext.request.contextPath}/appointmentList" target="right" data-service="appointments" aria-current="page">患者预约</a>
+                    <a href="${pageContext.request.contextPath}/consultationList" target="right" data-service="consultations">就诊记录</a>
+                    <a href="${pageContext.request.contextPath}/backend/doctorScheduleListServlet" target="right" data-service="schedules">排班查询</a>
+                    <a href="${pageContext.request.contextPath}/backend/currentDoctorInfoServlet" target="right" data-service="profile">个人资料</a>
+                    <a href="${pageContext.request.contextPath}/backend/GetCurrentDoctorPwdServlet" target="right" data-service="password">修改密码</a>
+                </c:when>
+                <c:when test="${portalRole == 'admin'}">
+                    <a href="${pageContext.request.contextPath}/admin/welcome.jsp" target="right" data-section="home" aria-current="page">管理首页</a>
+                    <a href="${pageContext.request.contextPath}/admin/patientManagement" target="right" data-section="patients">患者管理</a>
+                    <a href="${pageContext.request.contextPath}/admin/doctorManagement" target="right" data-section="doctors">医生管理</a>
+                    <a href="${pageContext.request.contextPath}/rootDepartment" target="right" data-section="departments">科室管理</a>
+                    <a href="${pageContext.request.contextPath}/admin/scheduleManagement" target="right" data-section="schedules">排班管理</a>
+                    <a href="${pageContext.request.contextPath}/admin/announcementManagement" target="right" data-section="announcements">公告管理</a>
+                </c:when>
+                <c:otherwise>
+                    <a href="${pageContext.request.contextPath}/patient/getDoctors" target="right" aria-current="page">医生查询</a>
+                    <a href="${pageContext.request.contextPath}/patient/getDoctorSchedules" target="right">预约挂号</a>
+                    <a href="${pageContext.request.contextPath}/patient/getConsultationList" target="right" data-service="history">就诊记录</a>
+                    <a href="${pageContext.request.contextPath}/patient/showBackAccount" target="right" data-service="account">我的账户</a>
+                    <a href="${pageContext.request.contextPath}/patient/showBackPatient" target="right" data-service="profile">个人资料</a>
+                    <a href="${pageContext.request.contextPath}/admin/announcementManagement?identity=patient" target="right" data-service="announcements">通知公告</a>
+                </c:otherwise>
+            </c:choose>
+        </div>
+    </nav>
+</header>

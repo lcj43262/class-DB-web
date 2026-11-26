@@ -4,8 +4,9 @@
 <c:set var="editing" value="${param.editing == 'true'}" />
 <!DOCTYPE html><html lang="zh-CN">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${editing ? '编辑' : '新增'}排班 · 管理中心</title><link rel="stylesheet" href="${pageContext.request.contextPath}/css/portal.css"><link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin-workspace.css"><script src="${pageContext.request.contextPath}/js/admin-configuration.js" defer></script></head>
-<body class="management-page"><main class="people-page" data-admin-section="schedules">
-    <header class="people-heading"><div><p class="people-eyebrow">门诊配置 / 排班管理</p><h1>${editing ? '编辑' : '新增'}排班</h1><p>核对医生与出诊时间后保存。</p></div><a href="${pageContext.request.contextPath}/admin/scheduleManagement">← 返回排班列表</a></header>
+<body class="management-page"><main class="directory-page directory-page--embedded people-page" data-admin-section="schedules">
+    <header class="directory-heading"><h1 class="page-heading">${editing ? '编辑' : '新增'}排班</h1><p>核对医生与出诊时间后保存。</p></header>
+    <div class="page-actions"><a href="${pageContext.request.contextPath}/admin/scheduleManagement">返回排班列表</a></div>
     <c:choose><c:when test="${editing and empty schedule}"><div class="empty-state"><h2>排班不存在</h2><p>请返回列表重新选择。</p></div></c:when><c:otherwise>
     <form class="people-form configuration-form" action="${pageContext.request.contextPath}/admin/schedule${editing ? 'Edit' : 'Add'}" method="post">
         <c:if test="${editing}"><input type="hidden" name="id" value="${schedule.scheduleId}"></c:if>
