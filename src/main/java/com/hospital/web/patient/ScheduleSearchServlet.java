@@ -5,6 +5,8 @@ import com.hospital.model.query.PageRequest;
 import com.hospital.model.view.PageResult;
 import com.hospital.model.view.ScheduleSummary;
 import com.hospital.service.CatalogService;
+import com.hospital.service.DepartmentService;
+import com.hospital.service.ProfessionalTitleService;
 import com.hospital.web.support.CatalogParameters;
 import com.hospital.web.support.PageAttributes;
 import java.io.IOException;
@@ -35,6 +37,9 @@ public class ScheduleSearchServlet extends HttpServlet {
         }
         PageResult<ScheduleSummary> result = catalog.findSchedules(criteria, date, page);
         PageAttributes.apply(request, "doctorScheduleList", result);
+        request.setAttribute("totalScheduleCount", result.getTotalCount());
+        request.setAttribute("scheduleDepartments", new DepartmentService().selectAll());
+        request.setAttribute("scheduleTitles", new ProfessionalTitleService().selectAll());
         CatalogParameters.retainFilters(request);
         request.getRequestDispatcher("/patient/appointmentDoctor.jsp").forward(request, response);
     }
