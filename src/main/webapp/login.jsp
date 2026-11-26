@@ -1,167 +1,62 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: WXZ
-  Date: 2024/7/8
-  Time: 15:50
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-    <title>登录</title>
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/pintuer.css">
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/admin.css">
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/WXZ.css">
-    <script src="<%=request.getContextPath()%>/js/jquery.js"></script>
-    <script src="<%=request.getContextPath()%>/js/pintuer.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>用户登录 · 门诊服务平台</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/portal.css">
 </head>
 <body>
-<div class="bg"></div>
-<div class="container">
-    <div class="line bouncein">
-        <div class="xs6 xm4 xs3-move xm4-move">
-            <div style="height:150px;"></div>
-            <div class="media media-y margin-big-bottom">
-            </div>
-            <form action="<%=request.getContextPath()%>/login" method="post">
-                <div class="panel loginbox">
-                    <div class="text-center margin-big padding-big-top"><h1>登录</h1></div>
-                    <div class="panel-body" style="padding:30px; padding-bottom:10px; padding-top:10px;">
-
-                        <%--   账号输入框  --%>
-                        <div class="form-group">
-                            <div class="field field-icon-right">
-                                <input type="text" class="input input-big in-username" name="username" placeholder="登录账号" data-validate="required:请填写账号" />
-                                <span class="icon icon-user margin-small"></span>
-                            </div>
-                        </div>
-
-                        <%--   密码输入框  --%>
-                        <div class="form-group">
-                            <div class="field field-icon-right">
-                                <input type="password" class="input input-big in-password" name="password" placeholder="登录密码" data-validate="required:请填写密码" />
-                                <span class="icon icon-key margin-small"></span>
-                            </div>
-                        </div>
-                        <%--   验证码输入框  --%>
-                        <div class="form-group">
-                            <div class="field">
-                                <input type="text" class="input input-big in-code" name="code" placeholder="填写右侧的验证码" data-validate="required:请填写右侧的验证码" />
-                                <img src="<%=request.getContextPath()%>/backend/captServlet" alt="" width="100" height="32" class="passcode" style="height:43px;cursor:pointer;" onclick="this.src=this.src+'?'">
-
-                            </div>
-                        </div>
-
-                        <%--  身份选择   --%>
-                        <div class="form-group2">
-                            <div class="select in-identity">
-                                <span class="radio"><input type="radio" value="1" name="identity" checked />我是患者</span>
-                                <span class="radio"><input type="radio" value="2" name="identity"  />我是医生</span>
-                                <span class="radio"><input type="radio" value="3" name="identity"  />我是管理员</span>
-                            </div>
-                        </div>
-
-                        <%--  注册按钮 --%>
-                        <div style="margin: 20px auto -15px;width: 150px;">
-                            <a href="<%=request.getContextPath()%>/register.jsp" class="register">没有账号？立即注册</a>
-                        </div>
-
+<c:set var="portalSection" value="login" />
+<%@ include file="/WEB-INF/views/common/header.jspf" %>
+<main class="wrap">
+    <div class="breadcrumb"><a href="${pageContext.request.contextPath}/patient/getDoctors">门诊服务</a><span>/</span>用户登录</div>
+    <div class="login-layout">
+        <section class="service-intro" aria-labelledby="service-title">
+            <span class="section-kicker">就诊服务</span>
+            <h1 id="service-title">预约挂号与就诊查询</h1>
+            <p class="intro-description">登录后可查询医生出诊安排、预约门诊，查看个人就诊记录及账户信息。</p>
+            <ol class="service-steps">
+                <li><span class="step-number" aria-hidden="true">01</span><div><span class="step-title">查询科室与医生</span><span class="step-description">按科室、职称或医生姓名查找合适的门诊。</span></div></li>
+                <li><span class="step-number" aria-hidden="true">02</span><div><span class="step-title">选择出诊时间</span><span class="step-description">查看排班、挂号费及可预约人数后提交预约。</span></div></li>
+                <li><span class="step-number" aria-hidden="true">03</span><div><span class="step-title">查看就诊记录</span><span class="step-description">登录个人账户，查询历史就诊信息与医嘱。</span></div></li>
+            </ol>
+            <a class="intro-link" href="${pageContext.request.contextPath}/patient/getDoctors">暂不登录，先查询医生 →</a>
+        </section>
+        <section class="login-panel" aria-labelledby="login-title">
+            <h2 id="login-title">用户登录</h2>
+            <p class="login-lead">请选择身份，使用对应账号登录。</p>
+            <form id="login-form" action="${pageContext.request.contextPath}/login" method="post" data-context="${pageContext.request.contextPath}">
+                <fieldset class="role-tabs">
+                    <legend class="sr-only">登录身份</legend>
+                    <label><input type="radio" name="identity" value="1" checked><span>患者</span></label>
+                    <label><input type="radio" name="identity" value="2"><span>医生</span></label>
+                    <label><input type="radio" name="identity" value="3"><span>管理员</span></label>
+                </fieldset>
+                <label class="field" for="username"><span class="field-label" id="account-label">身份证号</span>
+                    <input class="form-control" id="username" name="username" type="text" placeholder="请输入身份证号" autocomplete="username" required maxlength="64">
+                </label>
+                <label class="field" for="password"><span class="field-label">登录密码</span>
+                    <input class="form-control" id="password" name="password" type="password" placeholder="请输入登录密码" autocomplete="current-password" required>
+                </label>
+                <div class="field"><label class="field-label" for="captcha">验证码</label>
+                    <div class="captcha-row">
+                        <input class="form-control" id="captcha" name="code" type="text" placeholder="输入右侧验证码" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" required aria-describedby="captcha-help">
+                        <button class="captcha-button" id="refresh-captcha" type="button" aria-label="换一张验证码"><img id="captcha-image" src="${pageContext.request.contextPath}/backend/captServlet" alt="四位数字验证码" width="96" height="35"></button>
                     </div>
-                    <%--   登录按钮  --%>
-                    <div style="padding:30px;"><input type="submit" class="button button-block bg-main text-big input-big" value="登录"></div>
                 </div>
+                <p class="field-note" id="captcha-help">看不清？点击验证码图片刷新。</p>
+                <p class="form-message" id="login-message" role="alert" aria-live="polite" hidden></p>
+                <button class="button login-submit" id="login-submit" type="submit">登录</button>
+                <p class="login-register">还没有账号？ <a href="${pageContext.request.contextPath}/register.jsp">注册账号</a></p>
             </form>
-        </div>
+            <div class="login-notice">医生请使用工号登录，管理员请使用管理账号登录。请妥善保管账号，使用后及时退出。</div>
+        </section>
     </div>
-</div>
-
-
-<!-- 登录结果提示框 -->
-<div class="toast" style="width: 280px;"></div>
-
-
-<script src="<%=request.getContextPath()%>/js/axios.min.js"></script>
-<script>
-    //清空输入内容
-    function clear(){
-        document.querySelector('.in-username').value = ''
-        document.querySelector('.in-password').value = ''
-        document.querySelector('.in-code').value = ''
-    }
-
-    document.querySelector('.register').addEventListener('click', clear)
-
-    //登录
-    function login() {
-        console.log("登录按钮事件绑定")
-        const form = document.querySelector('form')
-        form.addEventListener('submit', function (e) {
-            e.preventDefault()
-            const username = document.querySelector('.in-username').value
-            const password = document.querySelector('.in-password').value
-            const code = document.querySelector('.in-code').value
-            // console.log("登录...")
-            // console.log("用户名："+username)
-            // console.log("密码："+password)
-
-            let identity
-            const identities = document.getElementsByName('identity')
-            for(const iden of identities){
-                if(iden.checked){
-                    identity = iden.value
-                    break;
-                }
-            }
-            axios({
-                url: "<%=request.getContextPath()%>/login",    //请求地址
-                method: 'post',								  //请求方法（默认为GET）
-                params: {									  //请求参数（请求头里携带）
-                    username,
-                    password,
-                    identity,
-                    code
-                },
-            }).then(        //3. 调用then函数,利用回调接收结果.true表示登陆成功，否则结果为失败原因（弹窗显示）
-                result => {
-                    const toast = document.querySelector('.toast')
-                    console.log("结果:"+result.data)
-                    if(result.data == true){
-                        console.log("登录成功：")
-                        toast.innerHTML="登录成功！"
-                        toast.classList.add('toast_success')
-                        toast.classList.remove('toast_fail')
-                    }
-                    else{
-                        console.log("登录失败"+result.data)
-                        toast.innerHTML=result.data
-                        toast.classList.add('toast_fail')
-                        toast.classList.remove('toast_success')
-                    }
-                    toast.style.top = "20px"
-                    setTimeout(()=>{
-                        toast.style.top = "-100px"
-                        if(result.data == true){
-                            clear()
-                            if(identity === "1"){  //患者登录
-                                window.location.href = '<%=request.getContextPath()%>/patient/index.jsp'
-                            }
-                            else if(identity === "2"){  //医生登录
-                                window.location.href = 'doctor/doctorIndex.jsp'
-                            }else if(identity === "3"){  //管理员登录
-                                console.log('glydl')
-                                window.location.href = 'admin/adminIndex.jsp'
-                            }
-                        }
-                    },1000)
-                }
-            )
-
-
-        })
-    }
-
-    login()
-</script>
+</main>
+<%@ include file="/WEB-INF/views/common/footer.jspf" %>
+<script src="${pageContext.request.contextPath}/js/portal-login.js" defer></script>
 </body>
 </html>

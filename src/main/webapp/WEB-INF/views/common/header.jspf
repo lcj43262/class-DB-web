@@ -1,0 +1,19 @@
+<%@ page pageEncoding="UTF-8" %>
+<div class="utility-bar">
+    <div class="wrap utility-inner">
+        <span>门诊服务 · 出诊安排以科室实际排班为准</span>
+        <div class="utility-links"><a href="${pageContext.request.contextPath}/patient/getDoctors">医生查询</a><a href="${pageContext.request.contextPath}/login.jsp">登录</a></div>
+    </div>
+</div>
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a class="brand" href="${pageContext.request.contextPath}/patient/getDoctors" aria-label="门诊服务平台，医生查询">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span><span class="brand-name">门诊服务平台</span><span class="brand-caption">预约挂号 / 就诊信息查询</span></span>
+        </a>
+        <nav class="primary-nav" aria-label="主导航">
+            <a href="${pageContext.request.contextPath}/patient/getDoctors" <c:if test="${portalSection == 'doctors'}">aria-current="page"</c:if>>医生查询</a>
+            <a href="${pageContext.request.contextPath}/login.jsp" <c:if test="${portalSection == 'login'}">aria-current="page"</c:if>>用户登录</a>
+        </nav>
+    </div>
+</header>

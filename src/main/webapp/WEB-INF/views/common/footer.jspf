@@ -1,0 +1,4 @@
+<%@ page pageEncoding="UTF-8" %>
+<footer class="site-footer">
+    <div class="wrap footer-inner"><span>门诊服务平台</span><span>预约、排班与就诊信息请以系统内实际记录为准。</span></div>
+</footer>
