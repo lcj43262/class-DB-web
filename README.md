@@ -31,7 +31,7 @@ class-DB-web/
 ├── src/main/java/             Java 源码
 ├── src/main/resources/        数据库连接和 MyBatis 映射
 ├── src/main/webapp/            JSP、CSS、JavaScript、图片
-├── src/test/java/             分页、查询参数和映射配置测试
+├── src/test/java/             分页、查询参数、映射配置和密码校验测试
 ├── local/                     初始化 SQL 和本地数据库客户端配置
 ├── scripts/                   构建、启动和停止脚本
 ├── .runtime/                  本机工具、依赖缓存、数据库和构建结果

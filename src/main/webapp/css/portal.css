@@ -250,6 +250,14 @@ h1, h2, p { margin-top: 0; }
 .article-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 25px; font-size: 12px; color: var(--muted); padding-bottom: 22px; margin: 0 0 24px; border-bottom: 1px solid var(--line); }
 .article-content { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 2.1; font-size: 15px; }
 
+.registration-page { max-width: 960px; }
+.registration-form { max-width: 860px; margin-top: 25px; }
+.registration-section { border: 0; border-top: 1px solid var(--line); padding: 24px 0 0; margin: 0 0 25px; min-width: 0; }
+.registration-section:first-child { border-top: 2px solid var(--green); }
+.registration-section > legend { padding: 15px 0 0; }
+.registration-section[hidden] { display: none; }
+.registration-file { display: block; width: 100%; margin: 12px 0; font-size: 12px; }
+.registration-file + .directory-note { display: block; }
 @media (max-width: 900px) {
     .wrap { width: calc(100% - 40px); }
     .brand-name { font-size: 21px; }

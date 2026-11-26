@@ -69,6 +69,12 @@
 .consultation-fields { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 22px; }
 .medical-advice-input { resize: vertical; min-height: 190px; line-height: 1.9; }
 .consultation-form .form-message { color: var(--muted); }
+.doctor-account-form { max-width: 880px; }
+.doctor-account-section { border-top: 1px solid var(--line); padding-top: 24px; margin-bottom: 25px; }
+.doctor-account-section:first-child, .doctor-account-form > input + .doctor-account-section { border-top: 2px solid var(--green); }
+.doctor-account-form .profile-identity { margin-top: 25px; }
+.doctor-password-form { max-width: 500px; }
+.doctor-account-label { color: var(--muted); font-size: 13px; margin: -3px 0 22px; }
 @media (max-width: 1050px) {
     .workspace-layout { grid-template-columns: 180px minmax(0, 1fr); }
     .workspace-main { padding-left: 18px; padding-right: 18px; }

@@ -28,6 +28,7 @@
         <section class="login-panel" aria-labelledby="login-title">
             <h2 id="login-title">用户登录</h2>
             <p class="login-lead">请选择身份，使用对应账号登录。</p>
+            <c:if test="${param.registered == 'true'}"><p class="form-message success" role="status">注册已完成，请使用新账号登录。</p></c:if>
             <form id="login-form" action="${pageContext.request.contextPath}/login" method="post" data-context="${pageContext.request.contextPath}">
                 <fieldset class="role-tabs">
                     <legend class="sr-only">登录身份</legend>

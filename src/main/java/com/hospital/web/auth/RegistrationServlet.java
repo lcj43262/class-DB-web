@@ -37,6 +37,12 @@ import java.util.UUID;
 @MultipartConfig
 @WebServlet(value = {"/register"})
 public class RegistrationServlet extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        request.setAttribute("registrationDepartments", new DepartmentService().selectAll());
+        request.setAttribute("registrationTitles", new ProfessionalTitleService().selectAll());
+        request.getRequestDispatcher("/WEB-INF/views/auth/registration.jsp").forward(request, response);
+    }
 
 
     @Override
@@ -110,7 +116,7 @@ public class RegistrationServlet extends HttpServlet {
 
 
         }
-        response.sendRedirect(request.getContextPath() + "/index.jsp"); // 重定向到网站的根路径或其他适当的页面
+        response.sendRedirect(request.getContextPath() + "/login.jsp?registered=true");
 
         //重定向回到login页面
         /*resp.sendRedirect(req.getContextPath()+"/login.jsp");*/

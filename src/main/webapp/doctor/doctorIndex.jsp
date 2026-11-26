@@ -23,8 +23,8 @@
             <a href="${pageContext.request.contextPath}/consultationList" target="right" data-service="consultations"><span aria-hidden="true">02</span>就诊记录</a>
             <a href="${pageContext.request.contextPath}/backend/doctorScheduleListServlet" target="right" data-service="schedules"><span aria-hidden="true">03</span>排班查询</a>
             <p class="workspace-nav-title">账户管理</p>
-            <a href="${pageContext.request.contextPath}/backend/currentDoctorInfoServlet" target="right"><span aria-hidden="true">04</span>个人信息</a>
-            <a href="${pageContext.request.contextPath}/backend/GetCurrentDoctorPwdServlet" target="right"><span aria-hidden="true">05</span>修改密码</a>
+            <a href="${pageContext.request.contextPath}/backend/currentDoctorInfoServlet" target="right" data-service="profile"><span aria-hidden="true">04</span>个人信息</a>
+            <a href="${pageContext.request.contextPath}/backend/GetCurrentDoctorPwdServlet" target="right" data-service="password"><span aria-hidden="true">05</span>修改密码</a>
         </nav>
         <p class="workspace-sidebar-note">出诊安排与预约状态<br>以系统实际记录为准。</p>
     </aside>

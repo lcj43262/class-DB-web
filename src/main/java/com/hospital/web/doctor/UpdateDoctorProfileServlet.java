@@ -26,12 +26,12 @@ public class UpdateDoctorProfileServlet extends HttpServlet {
         Doctor doctor=new Doctor();
 
         Part part = request.getPart("image");
-        if(part.getSize()>0){
+        if(part != null && part.getSize()>0){
             String fileName=part.getSubmittedFileName();
             String suffix = fileName.substring(fileName.lastIndexOf("."));
             String newFileName = UUID.randomUUID().toString().replaceAll("-","")+suffix;
             com.hospital.support.UploadUtils.save(getServletContext(), part, newFileName);
-            doctor.setAvatar("images/uploads/" + newFileName);
+            doctor.setAvatar("/images/uploads/" + newFileName);
         }
         else{
             String avatar = request.getParameter("avatar");
@@ -51,6 +51,7 @@ public class UpdateDoctorProfileServlet extends HttpServlet {
 
         DoctorService doctorService = new DoctorService();
         doctorService.modifyDoctor(doctor);
+        request.setAttribute("doctorProfileSaved", true);
 
         request.getRequestDispatcher("/backend/currentDoctorInfoServlet").forward(request,response);
     }

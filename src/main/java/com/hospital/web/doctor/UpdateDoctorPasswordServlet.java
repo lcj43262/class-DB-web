@@ -19,10 +19,19 @@ import java.io.IOException;
 public class UpdateDoctorPasswordServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        System.out.println("修改医生密码");
+        request.setCharacterEncoding("UTF-8");
         Doctor doctor=new Doctor();
-        String jobNumber = request.getParameter("jobNumber");
+        String jobNumber = (String) request.getSession().getAttribute("username");
         String newPassword = request.getParameter("newPassword");
+        String oldPassword = request.getParameter("oldPassword");
+        String confirmation = request.getParameter("newPassword2");
+        if (jobNumber == null || newPassword == null || newPassword.isEmpty()
+                || !newPassword.equals(confirmation) || oldPassword == null || oldPassword.isEmpty()
+                || !new com.hospital.service.AuthenticationService().login(jobNumber, DigestUtils.md5Hex(oldPassword), "2")) {
+            request.setAttribute("doctorAccountError", "保存失败，请核对当前密码及两次新密码。");
+            request.getRequestDispatcher("/backend/GetCurrentDoctorPwdServlet").forward(request, response);
+            return;
+        }
 
         String passwordHash = DigestUtils.md5Hex(newPassword);
         doctor.setPassword(passwordHash);
@@ -30,8 +39,7 @@ public class UpdateDoctorPasswordServlet extends HttpServlet {
 
         DoctorService doctorService = new DoctorService();
         doctorService.modifyDoctorPwd(doctor);
-        System.out.println("Update："+doctor);
-        System.out.println("重新回到界面");
+        request.setAttribute("doctorPasswordSaved", true);
         request.getRequestDispatcher("/backend/GetCurrentDoctorPwdServlet").forward(request,response);
     }
 }
