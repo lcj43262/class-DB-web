@@ -2,6 +2,9 @@ package com.hospital.web.doctor;
 
 import com.hospital.model.entity.Appointment;
 import com.hospital.service.AppointmentService;
+import com.hospital.web.support.DoctorViewAttributes;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -25,6 +28,14 @@ public class ConsultationFormServlet extends HttpServlet {
         request.setAttribute("AppointmentList", appointmentList);
         request.setAttribute("patientId", patientId);
         request.setAttribute("appointmentId_write", appointmentId);
+        for (Appointment appointment : appointmentList) {
+            if (String.valueOf(appointment.getAppointmentId()).equals(appointmentId)) {
+                request.setAttribute("selectedAppointment", appointment);
+                break;
+            }
+        }
+        DoctorViewAttributes.people(request);
+        request.setAttribute("consultationTimeValue", new SimpleDateFormat("yyyy-MM-dd'T'HH:mm").format(new Date()));
         request.getRequestDispatcher("/writeOrder.jsp").forward(request, response);
         //修改页面展示
     }

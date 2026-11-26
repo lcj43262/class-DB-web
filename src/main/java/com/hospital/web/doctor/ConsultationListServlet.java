@@ -2,6 +2,7 @@ package com.hospital.web.doctor;
 
 import com.hospital.model.entity.Consultation;
 import com.hospital.service.ConsultationService;
+import com.hospital.web.support.DoctorViewAttributes;
 import com.github.pagehelper.PageInfo;
 
 import javax.servlet.ServletException;
@@ -31,6 +32,7 @@ public class ConsultationListServlet extends HttpServlet {
         //拆开放置  单独的  也可存一个作用域  第一行不要
         request.setAttribute("consultationList",pageInfo.getList());
         request.setAttribute("pageInfo",pageInfo);
+        DoctorViewAttributes.people(request);
         request.getRequestDispatcher("/consultationList.jsp").forward(request,response);
     }
 

@@ -2,6 +2,7 @@ package com.hospital.web.doctor;
 
 import com.hospital.model.entity.Appointment;
 import com.hospital.service.AppointmentService;
+import com.hospital.web.support.DoctorViewAttributes;
 import com.github.pagehelper.PageInfo;
 
 import javax.servlet.ServletException;
@@ -30,6 +31,7 @@ public class AppointmentListServlet extends HttpServlet {
         //拆开放置  单独的  也可存一个作用域  第一行不要
         request.setAttribute("appointmentList",pageInfo.getList());
         request.setAttribute("pageInfo",pageInfo);
+        DoctorViewAttributes.people(request);
         request.getRequestDispatcher("/appointmentList.jsp").forward(request,response);
     }
 }

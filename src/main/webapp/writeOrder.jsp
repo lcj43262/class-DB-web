@@ -1,202 +1,40 @@
-<%@ page import="java.util.Map" %>
-<%@ page import="com.hospital.model.entity.Patient" %>
-<%@ page import="java.util.HashMap" %>
-<%@ page import="com.hospital.service.PatientService" %>
-<%@ page import="java.util.List" %>
-<%@ page import="com.hospital.model.entity.Doctor" %>
-<%@ page import="com.hospital.service.DoctorService" %><%--
-  Created by IntelliJ IDEA.
-  User: admin
-  Date: 2024/7/17
-  Time: 17:17
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<html>
-
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="renderer" content="webkit">
-    <title>开具医嘱</title>
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/pintuer.css">
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/admin.css">
-    <script src="<%=request.getContextPath()%>/js/jquery.js"></script>
-    <script src="<%=request.getContextPath()%>/js/pintuer.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>接诊与医嘱 · 医生工作台</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/portal.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/doctor-workspace.css">
+    <script src="${pageContext.request.contextPath}/js/consultation-form.js" defer></script>
 </head>
-<body>
-<%
-    String patientId = request.getParameter("patientId");
-    String doctorId = request.getParameter("doctorId");
-    request.setAttribute("doctorId",doctorId);
-    request.setAttribute("patientId",patientId);
-
-
-
-    //获取患者键值对Map<id,name>
-    Map<String, String> patientMap = new HashMap<>();
-    List<Patient> patients = new PatientService().selectAll();
-    for (Patient patient:patients){
-        patientMap.put(Integer.toString(patient.getPatientId()),patient.getName());
-    }
-    request.setAttribute("patientMap", patientMap);
-
-
-
-    //医生
-
-    Map<String, String> doctorMap = new HashMap<>();
-    List<Doctor> doctors = new DoctorService().selectAll();
-    for (Doctor doctor:doctors){
-        doctorMap.put(Integer.toString(doctor.getDoctorId()),doctor.getName());
-    }
-    request.setAttribute("doctorMap", doctorMap);
-%>
-
-<div class="panel admin-panel">
-    <div class="panel-head"><strong><span class="icon-pencil-square-o"></span> 开具医嘱</strong></div>
-    <div class="body-content">
-
-        <form method="post" class="form-x" action="${pageContext.request.contextPath}/backend/updateConsultation">
-            <input type="hidden" name="id" value="${id}"/>
-
-            <input type="hidden" value="${appointmentId_write}" name="appointmentId">
-            <input type="hidden" value="${patientId}" name="patientId">
-            <input type="hidden" value="${doctorId}" name="doctorId">
-
-            <div class="form-group">
-                <div class="label">
-                    <label >患者姓名:</label>
+<body class="doctor-page">
+<main class="clinical-page" data-doctor-service="appointments">
+    <div class="clinical-heading"><div><p class="clinical-eyebrow">门诊接诊</p><h1>接诊与医嘱</h1><p>核对患者与预约信息，填写本次诊疗记录。</p></div><a class="clinical-action" href="${pageContext.request.contextPath}/appointmentList">← 返回预约列表</a></div>
+    <c:choose>
+        <c:when test="${not empty selectedAppointment and selectedAppointment.status == 'booked'}">
+            <section class="consultation-context" aria-label="本次预约信息"><dl><div><dt>患者姓名</dt><dd><c:out value="${patientNames[selectedAppointment.patientId]}" /></dd></div><div><dt>接诊医生</dt><dd><c:out value="${displayDoctors[selectedAppointment.doctorId].name}" /></dd></div><div><dt>预约编号</dt><dd>#${selectedAppointment.appointmentId}</dd></div><div><dt>预约时间</dt><dd><fmt:formatDate value="${selectedAppointment.appointmentDate}" pattern="yyyy-MM-dd HH:mm" /></dd></div></dl></section>
+            <form id="consultation-form" class="consultation-form" method="post" action="${pageContext.request.contextPath}/backend/updateConsultation">
+                <input type="hidden" name="appointmentId" value="${selectedAppointment.appointmentId}">
+                <input type="hidden" name="patientId" value="${selectedAppointment.patientId}">
+                <input type="hidden" name="doctorId" value="${selectedAppointment.doctorId}">
+                <h2 class="section-heading">就诊信息</h2>
+                <div class="consultation-fields">
+                    <label class="field" for="consultation-time"><span class="field-label">就诊时间</span><input id="consultation-time" class="form-control" type="datetime-local" name="consultationTime" value="${consultationTimeValue}" required></label>
+                    <label class="field" for="registered"><span class="field-label">挂号情况</span><select id="registered" class="form-control" name="isHospitalRegistered"><option value="1">已挂号</option><option value="0">未挂号</option></select></label>
+                    <label class="field" for="hospitalized"><span class="field-label">是否住院</span><select id="hospitalized" class="form-control" name="isHospitalized"><option value="0">否</option><option value="1">是</option></select></label>
                 </div>
-                <div class="field">
-                    <input type="text" class="input" name="" value="${patientMap.get(patientId)}" />
-                    <div class="tips"></div>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <div class="label">
-                    <label>医生姓名:</label>
-                </div>
-                <div class="field">
-                    <input type="text" class="input" name="" value="${doctorMap.get(doctorId)}" />
-                    <div class="tips"></div>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <div class="label">
-                    <label>咨询时间:<br>
-                        (填写格式:<br>
-                        yyyy-mm-dd)
-                    </label>
-                </div>
-                <div class="field">
-                    <input type="text" class="input in-time" name="consultationTime" value="" />
-                    <div class="tips"></div>
-                </div>
-            </div>
-
-<%--            <div class="form-group">--%>
-<%--                <div class="label">--%>
-<%--                    <label>是否挂号:<br>--%>
-<%--                        (1：需要  <br>--%>
-<%--                        0：不需要)  </label>--%>
-<%--                </div>--%>
-<%--                <div class="field">--%>
-<%--                    <input type="text" class="input" name="isHospitalRegistered" value="" />--%>
-<%--                    <div class="tips"></div>--%>
-<%--                </div>--%>
-<%--            </div>--%>
-            <div class="form-group">
-                <div class="label">
-                    <label>是否挂号:
-                    </label>
-                </div>
-                <div class="field">
-                    <select class="input" name="isHospitalRegistered" style="width: 200px;">
-                        <option value="1">是</option>
-                        <option value="0">否</option>
-                    </select>
-                    <div class="tips"></div>
-                </div>
-            </div>
-
-
-            <div class="form-group">
-                <div class="label">
-                    <label>是否住院:
-                    </label>
-                </div>
-                <div class="field">
-                    <select class="input" name="isHospitalized" style="width: 200px;">
-                        <option value="1">是</option>
-                        <option value="0">否</option>
-                    </select>
-                    <div class="tips"></div>
-                </div>
-            </div>
-
-<%--            <div class="form-group">--%>
-<%--                <div class="label">--%>
-<%--                    <label>是否需要住院:<br>--%>
-<%--                    (1：需要  <br>--%>
-<%--                    0：不需要)  </label>--%>
-<%--                </div>--%>
-<%--                <div class="field">--%>
-<%--                    <input type="text" class="input" name="isHospitalized" value="" />--%>
-<%--                    <div class="tips"></div>--%>
-<%--                </div>--%>
-<%--            </div>--%>
-
-            <div class="form-group">
-                <div class="label">
-                    <label>医嘱:</label>
-                </div>
-                <div class="field">
-                    <input type="text" class="input" name="medicalAdviceCase" value="" />
-                    <div class="tips"></div>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <div class="label">
-                    <label></label>
-                </div>
-                <div class="field">
-                    <button class="button bg-main icon-check-square-o" type="submit"> 提交</button>
-                </div>
-            </div>
-        </form>
-    </div>
-</div>
+                <label class="field" for="medical-advice"><span class="field-label">医嘱 / 诊疗记录</span><textarea id="medical-advice" class="form-control medical-advice-input" name="medicalAdviceCase" rows="9" placeholder="请填写本次就诊情况、医嘱及复诊建议" aria-describedby="advice-note" required></textarea></label>
+                <p class="field-note" id="advice-note">保存后将生成就诊记录，并将该预约标记为已接诊。提交前请核对内容。</p>
+                <p id="consultation-message" class="form-message" role="status" hidden></p>
+                <div class="settings-actions"><button class="button" type="submit">保存并完成接诊</button><a class="reset-link" href="${pageContext.request.contextPath}/appointmentList">返回列表</a></div>
+            </form>
+        </c:when>
+        <c:otherwise><div class="empty-state"><h2>当前预约不可接诊</h2><p>预约可能已完成或取消，请返回列表核对。</p><a class="button button-secondary" href="${pageContext.request.contextPath}/appointmentList">返回预约列表</a></div></c:otherwise>
+    </c:choose>
+</main>
 </body>
-
-<script>
-
-    function getCurrentDateTime() {
-        const now = new Date();
-        const year = now.getFullYear();
-        console.log('年；'+year)
-
-        const month = String(now.getMonth() + 1).padStart(2, '0');
-        console.log('年；'+year)
-        const date = String(now.getDate()).padStart(2, '0');
-        console.log('年；'+year)
-        const hours = String(now.getHours()).padStart(2, '0');
-        console.log('年；'+year)
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        console.log('年；'+year)
-        const seconds = String(now.getSeconds()).padStart(2, '0');
-        console.log('年；'+seconds)
-        const formatDate = year+'-'+month+'-'+date+' '+hours+':'+minutes+':'+seconds
-        return formatDate
-    }
-    document.querySelector('.in-time').value = getCurrentDateTime()
-
-</script>
 </html>
-
-

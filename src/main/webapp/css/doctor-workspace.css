@@ -1,0 +1,105 @@
+.doctor-workspace, .doctor-page {
+    --green: #275f75;
+    --green-dark: #19465b;
+    --green-pale: #edf4f7;
+    --ink: #293c48;
+    --muted: #74818b;
+    --line: #dee5e9;
+    --surface: #f5f7f9;
+}
+.doctor-workspace { background: #f1f4f6; }
+.workspace-header { min-height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 0 32px; background: #fff; border-bottom: 1px solid var(--line); }
+.workspace-brand a { display: flex; align-items: center; gap: 13px; color: var(--ink); font-size: 21px; font-weight: 600; letter-spacing: 1px; text-decoration: none; }
+.workspace-brand small { display: inline-block; margin-left: 21px; padding-left: 21px; border-left: 1px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.workspace-brand .brand-mark { width: 38px; height: 38px; }
+.workspace-account { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+.workspace-account a { margin-left: 10px; color: var(--muted); }
+.workspace-role { font-size: 11px; border: 1px solid #c7d6df; color: var(--green); padding: 0 7px; border-radius: 2px; }
+.workspace-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: calc(100vh - 78px); }
+.workspace-sidebar { background: #fff; border-right: 1px solid var(--line); padding-top: 25px; }
+.workspace-nav-title { color: #8a969f; font-size: 12px; margin: 0; padding: 0 25px 11px; }
+.workspace-sidebar nav > .workspace-nav-title { margin-top: 31px; }
+.workspace-sidebar nav a { display: flex; align-items: center; gap: 17px; color: #52616b; padding: 15px 25px; border-left: 3px solid transparent; text-decoration: none; }
+.workspace-sidebar nav a span { font-size: 11px; color: #9ca9b2; }
+.workspace-sidebar nav a:hover { background: #f7f9fa; }
+.workspace-sidebar nav a[aria-current="page"] { color: var(--green); background: #edf4f7; border-left-color: var(--green); font-weight: 500; }
+.workspace-sidebar-note { font-size: 12px; line-height: 1.9; color: #99a3ab; border-top: 1px solid var(--line); padding-top: 20px; margin: 45px 25px 20px; }
+.workspace-main { min-width: 0; padding: 0 28px 28px; }
+.workspace-location { display: flex; gap: 13px; color: #85929b; font-size: 12px; padding: 21px 0; }
+.workspace-location span:last-child { color: #52616b; }
+.workspace-surface { background: #fff; border: 1px solid var(--line); }
+.workspace-surface .service-frame { min-height: 680px; }
+.clinical-page { padding: 28px 30px 22px; }
+.clinical-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 27px; }
+.clinical-eyebrow { color: var(--muted); font-size: 12px; margin: 0 0 5px; }
+.clinical-heading h1 { font-size: 25px; font-weight: 500; line-height: 1.5; margin: 0 0 6px; }
+.clinical-heading > div > p:last-child { font-size: 13px; color: var(--muted); margin: 0; }
+.clinical-heading .button { font-size: 13px; padding: 6px 17px; min-height: 36px; white-space: nowrap; }
+.clinical-section-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 2px solid var(--green); }
+.clinical-section-bar h2 { margin: 0; font-size: 16px; font-weight: 500; }
+.clinical-section-bar > span { color: var(--muted); font-size: 12px; }
+.clinical-table-wrap { max-width: 100%; overflow-x: auto; }
+.clinical-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+.clinical-table th { font-size: 12px; font-weight: 500; background: var(--surface); color: #71818d; padding: 13px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.clinical-table td { padding: 21px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+.clinical-table tbody tr:hover { background: #fafcfd; }
+.record-number { color: #83929c; font-size: 12px; }
+.clinical-person { font-size: 14px; font-weight: 500; }
+.clinical-action { color: var(--green); font-size: 13px; white-space: nowrap; }
+.clinical-muted { color: #a0aab1; font-size: 12px; }
+.clinical-status { display: inline-block; padding: 3px 10px; color: #84919a; background: #f1f3f5; border-radius: 2px; font-size: 12px; white-space: nowrap; }
+.status-pending { background: #faf3e6; color: #997139; }
+.status-complete { background: #edf5f1; color: #478068; }
+.cell-secondary { display: block; color: var(--muted); font-size: 12px; font-weight: 400; margin-top: 5px; }
+.schedule-capacity { color: var(--green); font-weight: 500; font-size: 18px; }
+.clinical-table .table-remarks { min-width: 120px; max-width: 250px; white-space: normal; overflow-wrap: anywhere; }
+.clinical-consultation { padding: 23px 4px; border-bottom: 1px solid var(--line); }
+.clinical-record-top { display: flex; justify-content: space-between; gap: 15px; color: var(--muted); font-size: 12px; margin-bottom: 15px; }
+.clinical-record-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-bottom: 15px; }
+.clinical-record-summary h3 { font-size: 19px; font-weight: 500; margin: 0; }
+.clinical-record-summary > span { font-size: 12px; color: var(--muted); }
+.clinical-advice { background: var(--surface); padding: 15px 18px; border-left: 2px solid #c5d6df; }
+.clinical-advice h4 { font-size: 12px; font-weight: 500; color: #657e8d; margin: 0 0 6px; }
+.clinical-advice p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font-size: 13px; line-height: 1.9; }
+.consultation-context { padding: 20px 24px; border: 1px solid var(--line); border-top: 2px solid var(--green); background: var(--surface); margin-bottom: 30px; }
+.consultation-context dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; }
+.consultation-context dt { color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+.consultation-context dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.consultation-form { max-width: 1000px; }
+.consultation-fields { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 22px; }
+.medical-advice-input { resize: vertical; min-height: 190px; line-height: 1.9; }
+.consultation-form .form-message { color: var(--muted); }
+@media (max-width: 1050px) {
+    .workspace-layout { grid-template-columns: 180px minmax(0, 1fr); }
+    .workspace-main { padding-left: 18px; padding-right: 18px; }
+    .clinical-page { padding: 24px 22px 18px; }
+    .clinical-table th, .clinical-table td { padding-left: 11px; padding-right: 11px; }
+    .consultation-context dl { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+    .workspace-header { padding: 17px 18px; flex-wrap: wrap; gap: 12px; }
+    .workspace-brand a { font-size: 19px; }
+    .workspace-brand small { margin-left: 12px; padding-left: 12px; font-size: 12px; }
+    .workspace-account { margin-left: auto; font-size: 12px; }
+    .workspace-layout { display: block; }
+    .workspace-sidebar { padding: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    .workspace-nav-title, .workspace-sidebar-note { display: none; }
+    .workspace-sidebar nav { display: flex; flex-wrap: wrap; }
+    .workspace-sidebar nav a { flex: 1 0 33.333%; padding: 12px 8px; border-left: 0; border-bottom: 2px solid transparent; font-size: 13px; justify-content: center; gap: 7px; }
+    .workspace-sidebar nav a[aria-current="page"] { border-bottom-color: var(--green); }
+    .workspace-sidebar nav a span { display: none; }
+    .workspace-main { padding: 0 10px 20px; }
+    .workspace-location { padding: 14px 5px; }
+    .clinical-page { padding: 21px 15px 18px; }
+    .clinical-heading { align-items: start; flex-direction: column; gap: 13px; margin-bottom: 22px; }
+    .clinical-heading h1 { font-size: 23px; }
+    .clinical-heading .button { min-height: 32px; }
+    .clinical-table { min-width: 700px; }
+    .schedule-table { min-width: 680px; }
+    .clinical-record-summary { gap: 7px 16px; }
+    .clinical-record-summary h3 { flex-basis: 100%; }
+    .clinical-advice { padding: 13px 14px; }
+    .consultation-context { padding: 17px; }
+    .consultation-context dl { gap: 18px 15px; }
+    .consultation-fields { grid-template-columns: 1fr; gap: 0; }
+}

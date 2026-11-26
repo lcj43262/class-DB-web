@@ -49,7 +49,8 @@ public class SaveConsultationServlet extends HttpServlet {
 
         Timestamp consultationTime = null;
         if (sConsultationTime != null && !"".equals(sConsultationTime)) {
-            consultationTime = Timestamp.valueOf(sConsultationTime);
+            String timestampValue = sConsultationTime.replace('T', ' ');
+            consultationTime = Timestamp.valueOf(timestampValue.length() == 16 ? timestampValue + ":00" : timestampValue);
         }
 
         Integer isHospitalRegistered = null;

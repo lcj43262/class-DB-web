@@ -1,42 +1,37 @@
-<%@ page import="com.hospital.model.entity.Doctor" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="renderer" content="webkit">
-    <title>医生主页</title>
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/pintuer.css">
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/admin.css">
-    <script src="<%=request.getContextPath()%>/js/jquery.js"></script>
-    <script src="<%=request.getContextPath()%>/js/pintuer.js"></script>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>医生工作台 · 门诊服务平台</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/portal.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/doctor-workspace.css">
+    <script src="${pageContext.request.contextPath}/js/doctor-workspace.js" defer></script>
 </head>
-<body style="background-color:#f2f9fd;">
-<%--  顶部栏+三个按钮 --%>
-    <div class="header bg-main" >
-        <div class="logo margin-big-left fadein-top">
-            <h1><img src="<%=request.getContextPath()%>/<%= request.getSession().getAttribute("avatar") %>" class="radius-circle rotate-hover" height="50" alt="" /><%= request.getSession().getAttribute("name") %></h1>
-        </div>
-        <div class="head-l"><a class="button button-little bg-green" href="" target="_blank"><span class="icon-home"></span> 前台首页</a> &nbsp;&nbsp;<a href="##" class="button button-little bg-blue"><span class="icon-wrench"></span> 清除缓存</a> &nbsp;&nbsp;<a class="button button-little bg-red" href="<%=request.getContextPath()%>/logout"><span class="icon-power-off"></span> 退出登录</a> </div>
-    </div>
-<%--    左侧菜单  --%>
-    <div class="leftnav">
-        <div class="leftnav-title"><strong><span class="icon-list"></span>菜单列表</strong></div>
-        <h2><a href="<%=request.getContextPath()%>/appointmentList" target="right"><span class="icon-user"></span></span>患者预约列表</a></h2>
-        <h2><a href="<%=request.getContextPath()%>/consultationList" target="right"><span class="icon-user"></span></span>就诊信息列表</a></h2>
-        <h2><a href="<%=request.getContextPath()%>/backend/doctorScheduleListServlet" target="right"><span class="icon-user"></span></span>排班信息查询</a></h2>
-<%--
-        <h2><a href="<%=request.getContextPath()%>/" target="right"><span class="icon-user"></span></span>排班信息管理</a></h2>
---%>
-        <h2><a href="<%=request.getContextPath()%>/backend/currentDoctorInfoServlet" target="right"><span class="icon-user"></span>个人信息管理</a></h2>
-        <h2><a href="<%=request.getContextPath()%>/backend/GetCurrentDoctorPwdServlet"  target="right"><span class="icon-user"></span></span>修改账号密码</a></h2>
-
-    </div>
-<%--    内嵌网页 - 列表--%>
-    <div class="admin" >
-        <iframe scrolling="auto" rameborder="0" src="<%=request.getContextPath()%>/appointmentList" name="right" width="100%" height="100%"></iframe>
-    </div>
+<body class="doctor-workspace">
+<header class="workspace-header">
+    <div class="workspace-brand"><a href="${pageContext.request.contextPath}/doctor/doctorIndex.jsp"><span class="brand-mark" aria-hidden="true"></span><span>门诊服务平台<small>医生工作台</small></span></a></div>
+    <div class="workspace-account"><span><c:out value="${sessionScope.name}" default="医生" /></span><span class="workspace-role">医生</span><a href="${pageContext.request.contextPath}/logout">退出登录</a></div>
+</header>
+<div class="workspace-layout">
+    <aside class="workspace-sidebar">
+        <p class="workspace-nav-title">门诊业务</p>
+        <nav aria-label="医生工作导航">
+            <a href="${pageContext.request.contextPath}/appointmentList" target="right" data-service="appointments" aria-current="page"><span aria-hidden="true">01</span>患者预约</a>
+            <a href="${pageContext.request.contextPath}/consultationList" target="right" data-service="consultations"><span aria-hidden="true">02</span>就诊记录</a>
+            <a href="${pageContext.request.contextPath}/backend/doctorScheduleListServlet" target="right" data-service="schedules"><span aria-hidden="true">03</span>排班查询</a>
+            <p class="workspace-nav-title">账户管理</p>
+            <a href="${pageContext.request.contextPath}/backend/currentDoctorInfoServlet" target="right"><span aria-hidden="true">04</span>个人信息</a>
+            <a href="${pageContext.request.contextPath}/backend/GetCurrentDoctorPwdServlet" target="right"><span aria-hidden="true">05</span>修改密码</a>
+        </nav>
+        <p class="workspace-sidebar-note">出诊安排与预约状态<br>以系统实际记录为准。</p>
+    </aside>
+    <main class="workspace-main">
+        <div class="workspace-location"><span>医生工作台</span><span aria-hidden="true">/</span><span id="workspace-section">患者预约</span></div>
+        <div class="workspace-surface"><iframe id="doctor-frame" name="right" src="${pageContext.request.contextPath}/appointmentList" title="患者预约" class="service-frame"></iframe></div>
+    </main>
+</div>
 </body>
 </html>

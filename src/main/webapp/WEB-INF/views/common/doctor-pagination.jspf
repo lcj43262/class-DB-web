@@ -1,0 +1,9 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:if test="${pageInfo.pages > 0}">
+    <form method="get" action="${pageContext.request.contextPath}${listPath}" class="pagination" aria-label="列表分页">
+        <span class="page-status">共 ${pageInfo.total} 条，第 ${pageInfo.pageNum} / ${pageInfo.pages} 页</span>
+        <button class="page-button" name="pageNum" value="${pageInfo.pageNum - 1}" <c:if test="${pageInfo.pageNum <= 1}">disabled</c:if>>上一页</button>
+        <c:forEach var="number" items="${pageInfo.navigatepageNums}"><button class="page-button" name="pageNum" value="${number}" <c:if test="${number == pageInfo.pageNum}">aria-current="page"</c:if>>${number}</button></c:forEach>
+        <button class="page-button" name="pageNum" value="${pageInfo.pageNum + 1}" <c:if test="${pageInfo.pageNum >= pageInfo.pages}">disabled</c:if>>下一页</button>
+    </form>
+</c:if>

@@ -1,6 +1,7 @@
 package com.hospital.web.doctor;
 import com.hospital.model.entity.DoctorSchedule;
 import com.hospital.service.DoctorScheduleService;
+import com.hospital.web.support.DoctorViewAttributes;
 import com.github.pagehelper.PageInfo;
 
 import javax.servlet.ServletException;
@@ -26,6 +27,7 @@ public class DoctorScheduleListServlet extends HttpServlet {
         PageInfo<DoctorSchedule> pageInfo = doctorScheduleService.list(pageNum,pageSize);
         request.setAttribute("ScheduleList",pageInfo.getList());
         request.setAttribute("pageInfo",pageInfo);
+        DoctorViewAttributes.schedules(request);
 
 //        req.getRequestDispatcher("/scheduleList.jsp").forward(req,resp);
 
