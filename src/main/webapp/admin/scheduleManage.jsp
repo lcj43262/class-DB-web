@@ -1,81 +1,14 @@
-
-<%@ page import="java.util.Map" %>
-<%@ page import="java.util.HashMap" %>
-<%@ page import="com.hospital.model.entity.Doctor" %>
-<%@ page import="java.util.List" %>
-<%@ page import="com.hospital.service.DoctorService" %>
-<%@ page import="com.hospital.model.entity.Department" %>
-<%@ page import="com.hospital.service.DepartmentService" %>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<html>
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="renderer" content="webkit">
-    <title>排版管理</title>
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/pintuer.css">
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/admin.css">
-    <script src="<%=request.getContextPath()%>/js/jquery.js"></script>
-    <script src="<%=request.getContextPath()%>/js/pintuer.js"></script>
-</head>
-<body>
-
-
-<%
-    //--------------------------------------------------------------------------------------------------
-    //获取医生id-姓名键值对Map<id,name>
-    Map<Integer, String> doctorMap = new HashMap<>();
-    List<Doctor> doctors = new DoctorService().selectAll();
-    for (Doctor doctor:doctors){
-        doctorMap.put(doctor.getDoctorId(),doctor.getName());
-    }
-    request.setAttribute("doctorMap", doctorMap);
-
-    //获取部门键值对Map<id,name>
-    Map<Integer, String> departmentMap = new HashMap<>();
-    List<Department> departments = new DepartmentService().selectAll();
-    for (Department department:departments){
-        departmentMap.put(department.getDepartmentId(),department.getDepartmentName());
-    }
-    request.setAttribute("departmentMap", departmentMap);
-
-    //--------------------------------------------------------------------------------------------------
-%>
-
-<div class="panel admin-panel">
-    <div class="panel-head"><strong class="icon-reorder">排班信息</strong></div>
-    <div class="padding border-bottom">
-        <a class="button border-yellow" href="<%=request.getContextPath()%>/admin/scheduleAddView"><span class="icon-plus-square-o"></span>添加排班</a>
-    </div>
-    <table class="table table-hover text-center">
-        <tr>
-
-            <th>医生姓名</th>
-            <th>所属部门</th>
-            <th>排班日期</th>
-            <th>挂号量</th>
-            <th>排班备注</th>
-            <th>操作</th>
-        </tr>
-        <c:forEach items="${scheduleList}" var="schedule" varStatus="v">
-            <tr>
-                <td>${doctorMap.get(schedule.doctorId)}</td>
-                <td>${departmentMap.get(schedule.departmentId)}</td>
-                <td>${schedule.date}</td>
-                <td>${schedule.visitCount}</td>
-                <td>${schedule.remarks}</td>
-
-                <td>
-                    <div class="button-group">
-                        <a type="button" class="button border-main" href="<%=request.getContextPath()%>/admin/scheduleEditView?id=${schedule.scheduleId}"><span class="icon-edit"></span>修改</a>
-                        <a class="button border-red" onclick="return confirm('确定要删除该排班吗？')" href="<%=request.getContextPath()%>/admin/scheduleDelete?id=${schedule.scheduleId}"><span class="icon-trash-o"></span> 删除</a>
-                    </div>
-                </td>
-            </tr>
-        </c:forEach>
-    </table>
-</div>
-</body>
-</html>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
+<!DOCTYPE html><html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>排班管理 · 管理中心</title><link rel="stylesheet" href="${pageContext.request.contextPath}/css/portal.css"><link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin-workspace.css"><script src="${pageContext.request.contextPath}/js/admin-configuration.js" defer></script></head>
+<body class="management-page"><main class="people-page" data-admin-section="schedules">
+    <header class="people-heading"><div><p class="people-eyebrow">门诊配置</p><h1>排班管理</h1><p>维护医生出诊日期、开始时间与接诊名额。</p></div><a class="button" href="${pageContext.request.contextPath}/admin/scheduleAddView">新增排班</a></header>
+    <c:if test="${not empty configurationNotice}"><p class="people-notice" role="status"><c:out value="${configurationNotice}" /></p></c:if>
+    <div class="people-result-bar"><h2>排班列表</h2><span>共 ${fn:length(scheduleList)} 条排班</span></div><p class="people-scroll-hint">左右滑动查看完整表格。</p>
+    <div class="people-table-wrap"><table class="people-table"><caption class="sr-only">排班列表</caption><thead><tr><th scope="col">医生 / 工号</th><th scope="col">出诊科室</th><th scope="col">出诊时间</th><th scope="col">接诊名额</th><th scope="col">备注</th><th scope="col">操作</th></tr></thead><tbody>
+    <c:forEach var="schedule" items="${scheduleList}"><tr><td><strong class="people-name"><c:out value="${scheduleDoctorNames[schedule.doctorId].name}" default="未关联医生" /></strong><small><c:out value="${scheduleDoctorNames[schedule.doctorId].jobNumber}" /></small></td><td><c:out value="${peopleDepartmentNames[schedule.departmentId]}" default="未关联科室" /></td><td class="configuration-time"><fmt:formatDate value="${schedule.date}" pattern="yyyy-MM-dd" /><small><fmt:formatDate value="${schedule.date}" pattern="EEEE HH:mm" /></small></td><td>${schedule.visitCount} 人</td><td class="configuration-description"><c:out value="${schedule.remarks}" default="暂无备注" /></td><td><div class="people-row-actions"><a href="${pageContext.request.contextPath}/admin/scheduleEditView?id=${schedule.scheduleId}">编辑</a><button type="button" class="people-delete" data-config-delete="${pageContext.request.contextPath}/admin/scheduleDelete?id=${schedule.scheduleId}" data-delete-name="<c:out value='${scheduleDoctorNames[schedule.doctorId].name}'/> · <fmt:formatDate value='${schedule.date}' pattern='yyyy-MM-dd HH:mm'/>">删除</button></div></td></tr></c:forEach>
+    </tbody></table></div><c:if test="${empty scheduleList}"><div class="empty-state"><h2>暂无排班</h2><p>通过上方新增入口安排医生出诊。</p></div></c:if>
+</main><%@ include file="/WEB-INF/views/admin/configuration-delete.jspf" %></body></html>

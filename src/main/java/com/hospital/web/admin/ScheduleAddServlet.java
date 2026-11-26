@@ -63,6 +63,7 @@ public class ScheduleAddServlet extends HttpServlet {
 
         ScheduleManagementService scheduleManagementService = new ScheduleManagementService();
         scheduleManagementService.addSchedule(doctorSchedule);
+        request.getSession().setAttribute("configurationNotice", "排班已新增。");
 
         response.sendRedirect(request.getContextPath()+"/admin/scheduleManagement");
 

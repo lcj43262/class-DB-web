@@ -17,6 +17,7 @@ public class ScheduleDeleteServlet extends HttpServlet {
         Integer id = new Integer(s_id);
         ScheduleManagementService scheduleManagementService = new ScheduleManagementService();
         scheduleManagementService.deleteSchedule(id);
+        request.getSession().setAttribute("configurationNotice", "排班已删除。");
         response.sendRedirect(request.getContextPath()+"/admin/scheduleManagement");
     }
 }

@@ -47,6 +47,7 @@ public class ScheduleEditServlet extends HttpServlet {
 
         ScheduleManagementService scheduleManagementService = new ScheduleManagementService();
         scheduleManagementService.editSchedule(doctorSchedule);
+        request.getSession().setAttribute("configurationNotice", "排班已保存。");
 
         response.sendRedirect(request.getContextPath()+"/admin/scheduleManagement");
     }

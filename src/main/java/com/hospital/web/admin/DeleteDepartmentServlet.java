@@ -22,6 +22,7 @@ public class DeleteDepartmentServlet extends HttpServlet {
         Integer idepartmentId=Integer.parseInt(departmentId);
         System.out.println(idepartmentId);
         new DepartmentService().delete(idepartmentId);
+        request.getSession().setAttribute("configurationNotice", "二级科室已删除。");
         request.getRequestDispatcher("/Department?departmentId="+departmentPid).forward(request,response);
 
     }

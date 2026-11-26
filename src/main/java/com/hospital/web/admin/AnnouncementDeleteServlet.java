@@ -17,6 +17,7 @@ public class AnnouncementDeleteServlet extends HttpServlet {
         Integer id = new Integer(s_id);
         AnnouncementManagementService announcementManageService = new AnnouncementManagementService();
         announcementManageService.deleteAnnouncement(id);
+        request.getSession().setAttribute("configurationNotice", "公告已删除。");
         response.sendRedirect(request.getContextPath()+"/admin/announcementManagement");
     }
 }

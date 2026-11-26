@@ -45,7 +45,8 @@ public class AddDepartmentServlet extends HttpServlet {
             Department department=new Department(null,departmentName,departmentPidInt,idepartmentLevel,departmentDescription);
             new DepartmentService().add(department);
             request.setAttribute("departmentId",departmentPid);
-            request.getRequestDispatcher("/rootDepartment").forward(request, response);
+            request.getSession().setAttribute("configurationNotice", "一级科室已新增。");
+            response.sendRedirect(request.getContextPath() + "/rootDepartment");
         }
 
         else
@@ -58,7 +59,8 @@ public class AddDepartmentServlet extends HttpServlet {
             Department department=new Department(null,departmentName,iRootDepartmentId,idepartmentLevel,departmentDescription);
             new DepartmentService().add(department);
             request.setAttribute("departmentId",iRootDepartmentId);
-            request.getRequestDispatcher("/rootDepartment").forward(request, response);
+            request.getSession().setAttribute("configurationNotice", "二级科室已新增。");
+            response.sendRedirect(request.getContextPath() + "/Department?departmentId=" + iRootDepartmentId);
         }
 
 
@@ -67,6 +69,7 @@ public class AddDepartmentServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-      doPost(request,response);
+        request.setAttribute("rootDepartments", new DepartmentService().getRootDepartment());
+        request.getRequestDispatcher("/WEB-INF/views/admin/department-form.jsp").forward(request, response);
     }
 }

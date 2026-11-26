@@ -38,6 +38,8 @@ public class DepartmentListServlet extends HttpServlet {
             {System.out.println(sonDepartment);}
             request.setAttribute("sonDepartment",sonDepartmentList);   //查询结果放入request作用域
             request.setAttribute("departmentId",departmentId);
+            request.setAttribute("parentDepartment", new DepartmentService().getById(iId));
+            com.hospital.web.support.AdminConfigurationViews.notice(request);
             request.getRequestDispatcher("/admin/departmentList.jsp").forward(request,response);   //跳转到打印页面展示结果
 
     }

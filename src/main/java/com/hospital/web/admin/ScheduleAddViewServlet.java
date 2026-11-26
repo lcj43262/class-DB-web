@@ -12,6 +12,7 @@ public class ScheduleAddViewServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
+        com.hospital.web.support.AdminConfigurationViews.schedules(request);
         request.getRequestDispatcher("/admin/scheduleAdd.jsp").forward(request,response);
 
     }

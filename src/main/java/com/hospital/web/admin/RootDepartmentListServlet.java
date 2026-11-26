@@ -31,6 +31,7 @@ public class RootDepartmentListServlet extends HttpServlet {
 
         request.setAttribute("hadDeleted",request.getAttribute("hadDeleted"));
         request.setAttribute("rootDepartmentList",rootDepartmentList);   //查询结果放入request作用域
+        com.hospital.web.support.AdminConfigurationViews.notice(request);
         request.getRequestDispatcher("/admin/rootDepartmentList.jsp").forward(request,response);   //跳转到打印页面展示结果
 
     }

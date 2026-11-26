@@ -19,6 +19,8 @@ public class ScheduleManagementServlet extends HttpServlet {
 
         List<DoctorSchedule> doctorScheduleList = new ScheduleManagementService().selectAll();
         request.setAttribute("scheduleList", doctorScheduleList);
+        com.hospital.web.support.AdminConfigurationViews.schedules(request);
+        com.hospital.web.support.AdminConfigurationViews.notice(request);
         request.getRequestDispatcher("/admin/scheduleManage.jsp").forward(request,response);
 
     }

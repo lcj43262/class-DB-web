@@ -19,6 +19,9 @@ public class AnnouncementManagementServlet extends HttpServlet {
 
         List<Announcement> announcementList = new AnnouncementManagementService().selectAll();
         request.setAttribute("announcementList", announcementList);
+        if (request.getParameter("identity") == null) {
+            com.hospital.web.support.AdminConfigurationViews.notice(request);
+        }
 
 
         String identity = request.getParameter("identity");

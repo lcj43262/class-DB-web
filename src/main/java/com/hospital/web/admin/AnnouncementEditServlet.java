@@ -47,6 +47,7 @@ public class AnnouncementEditServlet extends HttpServlet {
 
         AnnouncementManagementService announcementManageService = new AnnouncementManagementService();
         announcementManageService.editAnnouncement(announcement);
+        request.getSession().setAttribute("configurationNotice", "公告已保存。");
 
         response.sendRedirect(request.getContextPath()+"/admin/announcementManagement");
     }

@@ -94,6 +94,19 @@
 .people-dialog .delete-warning { color: #a5574c; }
 .people-danger-button { background: #a7544e; border-color: #a7544e; }
 .people-danger-button:hover { background: #8b423c; }
+.configuration-back { font-size: 13px; margin: -5px 0 22px; }
+.configuration-description { min-width: 180px; max-width: 430px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.configuration-time { white-space: nowrap; }
+.configuration-table { table-layout: auto; }
+.configuration-table th:first-child { width: 22%; }
+.configuration-table th:last-child { width: 25%; }
+.configuration-error { padding: 13px 17px; border: 1px solid #e1c8bc; background: #fcf5f0; color: #a06542; font-size: 13px; }
+.configuration-delete-name { color: var(--ink) !important; font-size: 16px !important; padding: 14px 0; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+.configuration-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; background: var(--surface); border: 1px solid var(--line); padding: 18px 20px; margin: 0 0 25px; }
+.configuration-summary dt { color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+.configuration-summary dd { margin: 0; overflow-wrap: anywhere; }
+.configuration-content { resize: vertical; line-height: 1.9; min-height: 260px; }
+.configuration-readonly { margin: 0; padding: 10px 0; color: var(--muted); font-size: 13px; }
 @media (max-width: 1050px) {
     .management-layout { grid-template-columns: 180px minmax(0, 1fr); }
     .management-main { padding-left: 18px; padding-right: 18px; }
@@ -128,4 +141,6 @@
     .people-scroll-hint { display: block; }
     .people-avatar-row { align-items: start; gap: 13px; }
     .people-avatar { width: 60px; height: 76px; }
+    .configuration-table { min-width: 580px; }
+    .configuration-summary { grid-template-columns: 1fr; gap: 14px; }
 }
