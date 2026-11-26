@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.hospital.persistence.mapper.DoctorMapper">       <!-- 命名空间 -->
+    <!--  参数映射  -->
+    <resultMap id="doctorResultMap" type="com.hospital.model.entity.Doctor">
+        <!--   result标签映射普通字段，id标签映射主键字段     -->
+        <id property="doctorId" column="doctor_id" />
+        <result property="jobNumber" column="job_number" />
+        <result property="registrationFee" column="registration_fee" />
+        <result property="entryDate" column="entry_date" />
+        <result property="departmentId" column="department_id" />
+        <result property="professionalTitleId" column="professional_title_id" />
+    </resultMap>
+
+    <!--  条件查询代码片段  -->
+    <sql id="doctorCondition">
+        <where>
+            <if test="name!='' and name!=null">
+                name like concat('%',#{name},'%')
+            </if>
+            <if test="departmentId!=0 and departmentId!=null">
+                and department_id=#{departmentId}
+            </if>
+            <if test="professionalTitleId!=0 and professionalTitleId!=null">
+                and professional_title_id=#{professionalTitleId}
+            </if>
+            <if test="minFee!=-1">
+                and registration_fee>=#{minFee}
+            </if>
+            <if test="maxFee!=-1">
+                and registration_fee&lt;=#{maxFee}
+            </if>
+            <if test="jobNumber!='' and jobNumber!=null">
+                and job_number=#{jobNumber}
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectDoctorCountByJobNumber" resultType="java.lang.Integer">
+        select count(doctor_id) from doctors where job_number=#{jobNumber}
+    </select>
+
+    <insert id="addDoctor">
+        insert into doctors values(#{doctorId}, #{jobNumber}, #{password}, #{name}, #{avatar}, #{phone},#{email}, #{introduction}, #{registrationFee}, #{entryDate}, #{departmentId}, #{professionalTitleId});
+    </insert>
+
+    <select id="selectAll" resultMap="doctorResultMap">
+        select * from doctors
+    </select>
+    <select id="getById" resultMap="doctorResultMap">
+        select * from doctors where doctor_id=#{doctorId}
+    </select>
+    <select id="getByName" resultMap="doctorResultMap">
+        select * from doctors where name=#{name}
+    </select>
+    <select id="getByJobNumber" resultMap="doctorResultMap">
+        select * from doctors where job_number=#{jobNumber}
+    </select>
+    <select id="getCount" resultType="java.lang.Integer">
+        select count(*) from doctors
+    </select>
+    <select id="selectWithPage" resultMap="doctorResultMap">
+        select * from doctors limit #{startIndex},#{pageSize}
+    </select>
+
+
+    <!--修改医生个人信息用-->
+    <update id="updateDoctorInfo" parameterType="com.hospital.model.entity.Doctor">
+        update  doctors
+            <set>
+                <if test="email != null and email !=''">
+                    email=#{email},
+                </if>
+
+                <if test="phone != null and phone !=''">
+                    phone=#{phone},
+                </if>
+
+                <if test="introduction != null and introduction !=''">
+                    introduction=#{introduction},
+                </if>
+
+                <if test="avatar != null and avatar !=''">
+                    avatar=#{avatar},
+                </if>
+
+            </set>
+        where job_number=#{jobNumber}
+    </update>
+
+    <update id="updateDoctorPwd" parameterType="com.hospital.model.entity.Doctor">
+        update  doctors
+        <set>
+
+            <if test="password != null and password !=''">
+                password=#{password},
+            </if>
+
+        </set>
+        where job_number=#{jobNumber}
+    </update>
+
+    <select id="selectWithConditions" resultMap="doctorResultMap">
+        select * from doctors
+        <include refid="doctorCondition"/>
+        limit #{startIndex},#{pageSize}
+    </select>
+    <select id="getCountWithConditions" resultType="java.lang.Integer">
+        select count(*) from doctors
+        <include refid="doctorCondition"/>
+    </select>
+
+
+
+
+
+    <select id="selectById" resultType="com.hospital.model.entity.Doctor" resultMap="doctorResultMap">
+        SELECT * FROM DOCTORS
+        WHERE doctor_id=#{id}
+    </select>
+
+    <insert id="insertDoctor" parameterType="com.hospital.model.entity.Doctor" >
+        INSERT INTO DOCTORS
+        (job_number, password, name, avatar, phone, email, introduction,
+         registration_fee, entry_date, department_id, professional_title_id)
+        VALUES
+            (#{jobNumber}, #{password}, #{name}, #{avatar}, #{phone}, #{email}, #{introduction},
+             #{registrationFee}, #{entryDate}, #{departmentId}, #{professionalTitleId})
+    </insert>
+
+
+    <update id="updateDoctorCxt" parameterType="com.hospital.model.entity.Doctor">
+
+        UPDATE DOCTORS
+        SET job_number=#{jobNumber}, password=#{password}, name=#{name}, avatar=#{avatar}, phone=#{phone}, email=#{email}, introduction=#{introduction},
+            registration_fee=#{registrationFee}, department_id=#{departmentId}, professional_title_id=#{professionalTitleId}
+        WHERE doctor_id=#{doctorId}
+    </update>
+
+    <update id="updateDoctor" parameterType="com.hospital.model.entity.Doctor">
+
+        UPDATE DOCTORS
+        SET job_number=#{jobNumber}, password=#{password}, name=#{name}, avatar=#{avatar}, phone=#{phone}, email=#{email}, introduction=#{introduction},
+            registration_fee=#{registrationFee}, department_id=#{departmentId}, professional_title_id=#{professionalTitleId}
+        WHERE doctor_id=#{doctorId}
+    </update>
+
+    <delete id="deleteDoctor" parameterType="java.lang.Integer">
+        DELETE FROM DOCTORS
+        WHERE doctor_id=#{id}
+    </delete>
+
+</mapper>

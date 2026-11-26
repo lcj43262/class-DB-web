@@ -112,8 +112,19 @@ if (!(Test-Path -LiteralPath $initialized)) {
 }
 
 $buildOutput = Join-Path $runtime 'build\hospital-1.0-SNAPSHOT'
-if ($Rebuild -or !(Test-Path -LiteralPath "$buildOutput\WEB-INF\classes\com\ggbond\filter\RequestSessionFilter.class")) {
+if ($Rebuild -or !(Test-Path -LiteralPath "$buildOutput\WEB-INF\classes\com\hospital\web\filter\RequestSessionFilter.class")) {
     & (Join-Path $PSScriptRoot 'build-local.ps1')
+}
+# Clean generated classes and JARs so moved servlets cannot remain registered.
+foreach ($relativeDirectory in @('WEB-INF\classes', 'WEB-INF\lib')) {
+    $generatedDirectory = [IO.Path]::GetFullPath((Join-Path $deploy $relativeDirectory))
+    $deploymentRoot = [IO.Path]::GetFullPath($deploy)
+    if (!$generatedDirectory.StartsWith($deploymentRoot + [IO.Path]::DirectorySeparatorChar)) {
+        throw 'Generated deployment directory escaped the application root.'
+    }
+    if (Test-Path -LiteralPath $generatedDirectory) {
+        Remove-Item -LiteralPath $generatedDirectory -Recurse -Force
+    }
 }
 New-Item -ItemType Directory -Path $deploy -Force | Out-Null
 Copy-Item -Path "$buildOutput\*" -Destination $deploy -Recurse -Force

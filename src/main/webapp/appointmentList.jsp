@@ -1,10 +1,10 @@
 <%@ page import="java.util.Map" %>
 <%@ page import="java.util.HashMap" %>
-<%@ page import="com.ggbond.pojo.Patient" %>
-<%@ page import="com.ggbond.service.PatientService" %>
+<%@ page import="com.hospital.model.entity.Patient" %>
+<%@ page import="com.hospital.service.PatientService" %>
 <%@ page import="java.util.List" %>
-<%@ page import="com.ggbond.pojo.Doctor" %>
-<%@ page import="com.ggbond.service.DoctorService" %><%--
+<%@ page import="com.hospital.model.entity.Doctor" %>
+<%@ page import="com.hospital.service.DoctorService" %><%--
   Created by IntelliJ IDEA.
   User: admin
   Date: 2024/7/17
@@ -55,7 +55,7 @@
 
     //获取头衔键值对Map<id,name>
 //    Map<Integer, String> professionMap = new HashMap<>();
-//    List<ProfessionalTitle> professionalTitles = new ProfessionService().selectAll();
+//    List<ProfessionalTitle> professionalTitles = new ProfessionalTitleService().selectAll();
 //    for (ProfessionalTitle professionalTitle:professionalTitles){
 //        professionMap.put(professionalTitle.getId(),professionalTitle.getTitleName());
 //    }

@@ -1,4 +1,4 @@
-<%@ page import="com.ggbond.pojo.Doctor" %>
+<%@ page import="com.hospital.model.entity.Doctor" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>

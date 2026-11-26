@@ -5,16 +5,16 @@
   Time: 14:37
   To change this template use File | Settings | File Templates.
 --%>
-<%@ page import="com.ggbond.pojo.Department" %>
-<%@ page import="com.ggbond.pojo.ProfessionalTitle" %>
-<%@ page import="com.ggbond.service.DepartmentService" %>
-<%@ page import="com.ggbond.service.ProfessionService" %>
-<%@ page import="com.ggbond.pojo.Doctor" %>
-<%@ page import="com.ggbond.service.DoctorService" %>
+<%@ page import="com.hospital.model.entity.Department" %>
+<%@ page import="com.hospital.model.entity.ProfessionalTitle" %>
+<%@ page import="com.hospital.service.DepartmentService" %>
+<%@ page import="com.hospital.service.ProfessionalTitleService" %>
+<%@ page import="com.hospital.model.entity.Doctor" %>
+<%@ page import="com.hospital.service.DoctorService" %>
 <%@ page import="java.util.*" %>
 <%@ page import="java.sql.Date" %>
-<%@ page import="com.ggbond.pojo.Patient" %>
-<%@ page import="com.ggbond.service.PatientService" %>
+<%@ page import="com.hospital.model.entity.Patient" %>
+<%@ page import="com.hospital.service.PatientService" %>
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>

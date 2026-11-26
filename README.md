@@ -31,6 +31,7 @@ class-DB-web/
 ├── src/main/java/             Java 源码
 ├── src/main/resources/        数据库连接和 MyBatis 映射
 ├── src/main/webapp/            JSP、CSS、JavaScript、图片
+├── src/test/java/             分页、查询参数和映射配置测试
 ├── local/                     初始化 SQL 和本地数据库客户端配置
 ├── scripts/                   构建、启动和停止脚本
 ├── .runtime/                  本机工具、依赖缓存、数据库和构建结果
@@ -38,6 +39,8 @@ class-DB-web/
 ```
 
 `.runtime` 为本机运行环境，不纳入 Git。`mysql-data` 保存运行数据。项目路径应避免中文，以兼容 MySQL 5.7。
+
+Java 包按职责划分：`com.hospital.web` 处理请求并按角色组织；`service` 处理业务；`persistence` 管理数据库会话和映射；`model.entity` 定义实体，`model.query` 定义查询条件，`model.view` 定义组合查询结果；`support` 提供通用工具。
 
 ## 开发环境
 
@@ -51,6 +54,8 @@ class-DB-web/
 | 编码 | UTF-8；数据库 utf8mb4 |
 
 脚本只为自身进程设置 Java 环境，不修改系统全局 `JAVA_HOME` 或 `PATH`。数据库连接位于 `src/main/resources/jdbc.properties`，初始化 SQL 位于 `local/init-demo.sql`。首次启动完成后不会每次重新导入演示数据。
+
+执行 `build-local.cmd -RunTests` 可运行单元测试并构建；本地演示数据库启动后，可使用 Maven 参数 `-Dhospital.integration=true test` 额外执行数据库只读集成测试。
 
 构建结果为 `.runtime/build/hospital-1.0-SNAPSHOT.war`；应用实际部署在 `.runtime/apache-tomcat-9.0.124/webapps/ggbond`。请修改 `src` 中的文件，再执行重新构建，不要直接修改部署目录。
 

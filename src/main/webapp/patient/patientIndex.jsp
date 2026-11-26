@@ -1,4 +1,4 @@
-<%@ page import="com.ggbond.pojo.Patient" %><%--
+<%@ page import="com.hospital.model.entity.Patient" %><%--
   Created by IntelliJ IDEA.
   User: WXZ
   Date: 2024/7/12

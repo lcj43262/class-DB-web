@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.hospital.persistence.mapper.DepartmentMapper">       <!-- 命名空间 -->
+
+
+    <resultMap id="departmentResultMap" type="com.hospital.model.entity.Department">
+        <!--   result标签映射普通字段，id标签映射主键字段     -->
+        <id property="departmentId" column="department_id" />
+        <result property="departmentName" column="department_name" />
+        <result property="departmentPid" column="department_pid" />
+        <result property="departmentLevel" column="department_level" />
+        <result property="departmentDescription" column="department_description" />
+    </resultMap>
+
+
+    <select id="selectAll" resultMap="departmentResultMap">
+        select * from departments
+    </select>
+    <select id="getById" resultMap="departmentResultMap">
+        select * from departments where department_id=#{id}
+    </select>
+    <select id="getByName" resultMap="departmentResultMap">
+        select * from departments where department_name=#{name}
+    </select>
+
+    <select id="getRootDepartment" resultMap="departmentResultMap">
+        select *from departments where department_level=1;
+    </select>
+
+    <select id="add">
+        insert into departments (department_name,department_pid,department_level,department_description) values (#{departmentName},#{departmentPid},#{departmentLevel},#{departmentDescription})
+
+    </select>
+    <select id="findSonDepartment" resultMap="departmentResultMap">
+        select *from departments where department_pid=#{fatherId}
+    </select>
+    <delete id="delete">
+        delete from departments where department_id=#{departmentId}
+    </delete>
+</mapper>

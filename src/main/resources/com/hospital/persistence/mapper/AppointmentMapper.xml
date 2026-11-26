@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.hospital.persistence.mapper.AppointmentMapper">
+
+<resultMap id="appointmentsResultMap" type="com.hospital.model.entity.Appointment">
+    <id property="appointmentId" column="appointment_id"/>
+    <result property="patientId" column="patient_id"/>
+    <result property="doctorId" column="doctor_id"/>
+    <result property="appointmentDate" column="appointment_date"/>
+    <result property="status" column="status"/>
+</resultMap>
+
+
+
+    <select id="selectAll" resultMap="appointmentsResultMap">
+        select * from appointments;
+    </select>
+
+    <insert id="add">
+        insert into appointments (patient_id,doctor_id,appointment_date,status) values (#{patientId},#{doctorId},#{appointmentDate},#{status});
+
+    </insert>
+    <delete id="delete">
+       delete from appointments where appointment_id=#{id};
+
+    </delete>
+
+
+
+    <select id="selectByPatientId" resultMap="appointmentsResultMap" parameterType="java.lang.Integer">
+        select * from appointments where patient_id = #{patientId}
+    </select>
+
+    <select id="selectByDoctorId" resultMap="appointmentsResultMap" parameterType="java.lang.Integer">
+        select * from appointments where doctor_id = #{doctorId}
+    </select>
+
+    <update id="updateInfo" parameterType="com.hospital.model.entity.Appointment">
+        update appointments set status=#{status} where appointment_id=#{appointmentId}
+    </update>
+
+</mapper>

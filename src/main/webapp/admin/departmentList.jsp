@@ -1,6 +1,6 @@
-<%@ page import="com.ggbond.pojo.Department" %>
+<%@ page import="com.hospital.model.entity.Department" %>
 <%@ page import="java.util.List" %>
-<%@ page import="com.ggbond.service.DepartmentService" %><%--
+<%@ page import="com.hospital.service.DepartmentService" %><%--
   Created by IntelliJ IDEA.
   User: LvTing
   Date: 2024/7/17

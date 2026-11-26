@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.hospital.persistence.mapper.ConsultationMapper">
+
+    <resultMap id="ConsultationResultMap" type="com.hospital.model.entity.Consultation">
+        <id property="consultationId" column="consultation_id"/>
+        <result property="patientId" column="patient_id"/>
+        <result property="doctorId" column="doctor_id"/>
+        <result property="consultationTime" column="consultation_time"/>
+        <result property="isHospitalRegistered" column="is_hospital_registered"/>
+        <result property="isHospitalized" column="is_hospitalized"/>
+        <result property="medicalAdviceCase" column="medical_advice_case"/>
+    </resultMap>
+
+    <resultMap id="consultationSummaryMap" type="com.hospital.model.view.ConsultationSummary">
+<!--        <id property="consultationId" column="consultation_id"/>-->
+        <result property="doctorName" column="name"/>
+        <result property="registrationFee" column="registration_fee"/>
+        <result property="consultedAt" column="consultation_time"/>
+        <result property="departmentName" column="department_name"/>
+        <result property="professionalTitleName" column="title_name"/>
+        <result property="isHospitalized" column="is_hospitalized"/>
+        <result property="medicalAdviceCase" column="medical_advice_case"/>
+    </resultMap>
+
+
+
+    <select id="selectAll" resultMap="ConsultationResultMap">
+        select * from consultation;
+    </select>
+
+    <!--  条件查询患者的就诊记录  -->
+    <select id="getConsultationList" resultMap="consultationSummaryMap">
+        select
+            doctors.name,
+            doctors.registration_fee ,
+            professional_titles.title_name,
+            departments.department_name,
+            consultation.consultation_time,
+            consultation.is_hospitalized,
+            consultation.medical_advice_case
+        from
+            consultation
+        left join  doctors  on(doctors.doctor_id=consultation.doctor_id)
+        left join  professional_titles on (doctors.professional_title_id=professional_titles.id)
+        left join departments on(doctors.department_id=departments.department_id)
+        where
+            consultation.patient_id=#{patientId}
+        <if test="doctorName!='' and doctorName!=null">
+            and doctors.name like concat('%',#{doctorName},'%')
+        </if>
+        <if test="date!=null">
+            and date(consultation.consultation_time)=#{date};
+        </if>
+    </select>
+
+    <insert id="add">
+   insert into consultation (patient_id, doctor_id, consultation_time, is_hospital_registered,is_hospitalized, medical_advice_case) values (#{patientId},#{doctorId},#{consultationTime},#{isHospitalRegistered},#{isHospitalized},#{medicalAdviceCase})
+    </insert>
+
+    <delete id="delete">
+        delete from consultation where consultation_id=#{consultationId};
+    </delete>
+
+
+
+    <update id="updateInfo" parameterType="com.hospital.model.entity.Consultation">
+        update consultation set patient_id=#{patientId},doctor_id=#{doctorId},consultation_time=#{consultationTime},is_hospital_registered=#{isHospitalRegistered},is_hospitalized=#{isHospitalized},medical_advice_case=#{medicalAdviceCase} where patient_id=#{patientId}
+    </update>
+
+    <select id="selectByPatientId" resultMap="ConsultationResultMap">
+        select * from consultation where patient_Id = #{patientId}
+    </select>
+
+    <!--修改医嘱信息用-->
+    <update id="updateConsultation" parameterType="com.hospital.model.entity.Consultation">
+        update  consultation
+        <set>
+            <if test="medicalAdviceCase != null and medicalAdviceCase !=''">
+                medical_advice_case=#{medicalAdviceCase},
+            </if>
+
+            <if test="isHospitalized != null and isHospitalized !=''">
+                is_hospitalized=#{isHospitalized},
+            </if>
+
+        </set>
+        where consultation_id=#{consultationId}
+    </update>
+
+</mapper>

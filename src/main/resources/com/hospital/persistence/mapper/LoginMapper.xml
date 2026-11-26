@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.hospital.persistence.mapper.LoginMapper">       <!-- 命名空间 -->
+
+    <!-- 患者登录 -->
+    <select id="patientLogin" resultType="com.hospital.model.entity.Patient">
+        select * from patients where id_card_number=#{username} and password=#{password}
+    </select>
+
+    <!-- 医生登录 -->
+    <select id="doctorLogin" resultType="com.hospital.model.entity.Doctor">
+        select * from doctors where job_number=#{username} and password=#{password}
+    </select>
+
+    <!-- 管理员登录 -->
+    <select id="adminLogin" resultType="com.hospital.model.entity.Admin">
+        select * from admins where username=#{username} and password=#{password}
+    </select>
+
+</mapper>

@@ -1,9 +1,9 @@
-<%@ page import="com.ggbond.pojo.Department" %>
-<%@ page import="com.ggbond.pojo.ProfessionalTitle" %>
-<%@ page import="com.ggbond.service.DepartmentService" %>
-<%@ page import="com.ggbond.service.ProfessionService" %>
-<%@ page import="com.ggbond.pojo.Doctor" %>
-<%@ page import="com.ggbond.service.DoctorService" %>
+<%@ page import="com.hospital.model.entity.Department" %>
+<%@ page import="com.hospital.model.entity.ProfessionalTitle" %>
+<%@ page import="com.hospital.service.DepartmentService" %>
+<%@ page import="com.hospital.service.ProfessionalTitleService" %>
+<%@ page import="com.hospital.model.entity.Doctor" %>
+<%@ page import="com.hospital.service.DoctorService" %>
 <%@ page import="java.util.*" %>
 <%@ page import="java.sql.Date" %><%--
   Created by IntelliJ IDEA.
@@ -45,7 +45,7 @@
                 <%
                     //搜索栏的部门、头衔 数据
                     List<Department> departmentList = new DepartmentService().selectAll();
-                    List<ProfessionalTitle> professionalTitleList = new ProfessionService().selectAll();
+                    List<ProfessionalTitle> professionalTitleList = new ProfessionalTitleService().selectAll();
                     request.setAttribute("departmentList",departmentList);
                     request.setAttribute("professionList", professionalTitleList);
                 %>
@@ -156,7 +156,7 @@
 
                     //获取头衔键值对Map<id,name>
                     Map<Integer, String> professionMap = new HashMap<>();
-                    List<ProfessionalTitle> professionalTitles = new ProfessionService().selectAll();
+                    List<ProfessionalTitle> professionalTitles = new ProfessionalTitleService().selectAll();
                     for (ProfessionalTitle professionalTitle:professionalTitles){
                         professionMap.put(professionalTitle.getId(),professionalTitle.getTitleName());
                     }

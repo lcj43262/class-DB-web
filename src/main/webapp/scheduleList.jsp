@@ -5,10 +5,10 @@
   Time: 8:55
   To change this template use File | Settings | File Templates.
 --%>
-<%@ page import="com.ggbond.pojo.Department" %>
-<%@ page import="com.ggbond.service.DepartmentService" %>
-<%@ page import="com.ggbond.pojo.Doctor" %>
-<%@ page import="com.ggbond.service.DoctorService" %>
+<%@ page import="com.hospital.model.entity.Department" %>
+<%@ page import="com.hospital.service.DepartmentService" %>
+<%@ page import="com.hospital.model.entity.Doctor" %>
+<%@ page import="com.hospital.service.DoctorService" %>
 <%@ page import="java.util.*" %>
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -43,7 +43,7 @@
                 <%
                     //搜索栏的部门、头衔 数据
                     List<Department> departmentList = new DepartmentService().selectAll();
-                    List<ProfessionalTitle> professionalTitleList = new ProfessionService().selectAll();
+                    List<ProfessionalTitle> professionalTitleList = new ProfessionalTitleService().selectAll();
                     request.setAttribute("departmentList",departmentList);
                     request.setAttribute("professionList", professionalTitleList);
 

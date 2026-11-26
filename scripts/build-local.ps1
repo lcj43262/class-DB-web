@@ -1,4 +1,4 @@
-param([switch]$Offline)
+param([switch]$Offline, [switch]$RunTests)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 $runtime = Join-Path $projectRoot '.runtime'
@@ -9,7 +9,8 @@ if (!(Test-Path -LiteralPath "$jdk\bin\java.exe") -or !(Test-Path -LiteralPath $
 }
 $env:JAVA_HOME = $jdk
 $env:PATH = "$jdk\bin;$env:PATH"
-$mavenArgs = @('-B', '-ntp', "-Dmaven.repo.local=$runtime/maven-repository", 'clean', 'package', '-DskipTests')
+$mavenArgs = @('-B', '-ntp', "-Dmaven.repo.local=$runtime/maven-repository", 'clean', 'package')
+if (!$RunTests) { $mavenArgs += '-DskipTests' }
 if ($Offline) { $mavenArgs += '-o' }
 Push-Location $projectRoot
 try {

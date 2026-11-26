@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.hospital.persistence.mapper.DoctorScheduleMapper">
+
+    <!--  条件查询代码片段  -->
+    <sql id="appointmentCondition">
+        from
+        doctor_schedule
+        left join  doctors  on( doctors.doctor_id=doctor_schedule.doctor_id)
+        left join  professional_titles on (doctors.professional_title_id=professional_titles.id)
+        left join departments on(doctors.department_id=departments.department_id)
+
+        <where>
+            <if test="name!='' and name!=null">
+                doctors.name like concat('%',#{name},'%')
+            </if>
+            <if test="departmentId!=0 and departmentId!=null">
+                and doctors.department_id=#{departmentId}
+            </if>
+            <if test="titleId!=0 and titleId!=null">
+                and doctors.professional_title_id=#{titleId}
+            </if>
+            <if test="minFee!=-1">
+                and doctors.registration_fee>=${minFee}
+            </if>
+            <if test="maxFee!=-1">
+                and doctors.registration_fee&lt;=${maxFee}
+            </if>
+            <if test="date!=null">
+                and DATE(doctor_schedule.date)=#{date}
+            </if>
+        </where>
+    </sql>
+
+
+
+    <resultMap id="doctorScheduleResultMap" type="com.hospital.model.entity.DoctorSchedule">
+    <!--   result标签映射普通字段，id标签映射主键字段     -->
+    <id column="schedule_id" property="scheduleId" />
+    <result column="doctor_id" property="doctorId" />
+    <result column="department_id" property="departmentId" />
+    <result column="is_available" property="isAvailable" />
+    <result column="visit_count" property="visitCount" />
+</resultMap>
+
+<resultMap id="scheduleSummaryMap" type="com.hospital.model.view.ScheduleSummary">
+    <id column="schedule_id" property="scheduleId" />
+    <result column="date" property="scheduledAt" />
+    <result column="name" property="doctorName" />
+    <result column="avatar" property="doctorAvatar" />
+    <result column="title_name" property="professionalTitleName" />
+    <result column="department_name" property="departmentName" />
+    <result column="registration_fee" property="registrationFee" />
+    <result column="visit_count" property="availableSlots" />
+</resultMap>
+
+    <insert id="insertDoctorSchedule">
+        insert into doctor_schedule values (null,#{doctorId},#{date},#{departmentId},#{isAvailable},#{visitCount},#{remarks})
+    </insert>
+
+    <select id="selectScheduleAll" resultMap="doctorScheduleResultMap">
+        SELECT  *  FROM DOCTOR_SCHEDULE
+    </select>
+
+    <select id="getById" resultMap="doctorScheduleResultMap">
+        SELECT  *  FROM DOCTOR_SCHEDULE WHERE schedule_id=#{scheduleId}
+    </select>
+
+
+<!--    条件查询排班表+分页   -->
+    <select id="findSchedules" resultMap="scheduleSummaryMap">
+        select
+            doctor_schedule.schedule_id,
+            doctor_schedule.date,
+            doctor_schedule.visit_count,
+            doctor_schedule.remarks,
+            doctors.name,
+            doctors.avatar,
+            doctors.registration_fee ,
+            doctors.phone,
+            professional_titles.title_name,
+            departments.department_name
+        <include refid="appointmentCondition"/>
+        order by doctor_schedule.date
+        limit #{startIndex},#{pageSize}
+    </select>
+
+    <select id="getCountWithConditions" resultType="java.lang.Integer">
+        select count(*) <include refid="appointmentCondition"/>
+    </select>
+
+    <select id="selectWithPage" resultMap="doctorScheduleResultMap">
+        select * from doctor_schedule limit #{startIndex},#{pageSize}
+    </select>
+
+</mapper>

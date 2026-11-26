@@ -1,9 +1,9 @@
-<%@ page import="com.ggbond.pojo.Department" %>
-<%@ page import="com.ggbond.pojo.ProfessionalTitle" %>
-<%@ page import="com.ggbond.service.DepartmentService" %>
-<%@ page import="com.ggbond.service.ProfessionService" %>
-<%@ page import="com.ggbond.pojo.Doctor" %>
-<%@ page import="com.ggbond.service.DoctorService" %>
+<%@ page import="com.hospital.model.entity.Department" %>
+<%@ page import="com.hospital.model.entity.ProfessionalTitle" %>
+<%@ page import="com.hospital.service.DepartmentService" %>
+<%@ page import="com.hospital.service.ProfessionalTitleService" %>
+<%@ page import="com.hospital.model.entity.Doctor" %>
+<%@ page import="com.hospital.service.DoctorService" %>
 <%@ page import="java.util.*" %>
 <%@ page import="java.sql.Date" %><%--
   Created by IntelliJ IDEA.
@@ -57,7 +57,7 @@
                 <%
                     //搜索栏的部门、头衔 数据
                     List<Department> departmentList = new DepartmentService().selectAll();
-                    List<ProfessionalTitle> professionalTitleList = new ProfessionService().selectAll();
+                    List<ProfessionalTitle> professionalTitleList = new ProfessionalTitleService().selectAll();
                     request.setAttribute("departmentList",departmentList);
                     request.setAttribute("professionList", professionalTitleList);
                 %>
@@ -137,20 +137,20 @@
 
                         <c:forEach var="schedule" items="${doctorScheduleList}">
                             <tr>
-<%--                                <td style="line-height: 28px"> ${schedule.date} </td>--%>
-                                <td style="line-height: 28px"><fmt:formatDate value="${schedule.date}" pattern="yyyy-MM-dd HH:mm:ss" /> </td>
-                                <td style="text-align:center; padding-left:10px;">${schedule.name}</td>
-                                <td><img src="<%=request.getContextPath()%>${schedule.avatar}"  width="70" height="93" /></td>
-                                <td style="line-height: 28px"> ${schedule.departmentName} </br> ${schedule.titleName} </td>
+<%--                                <td style="line-height: 28px"> ${schedule.scheduledAt} </td>--%>
+                                <td style="line-height: 28px"><fmt:formatDate value="${schedule.scheduledAt}" pattern="yyyy-MM-dd HH:mm:ss" /> </td>
+                                <td style="text-align:center; padding-left:10px;">${schedule.doctorName}</td>
+                                <td><img src="<%=request.getContextPath()%>${schedule.doctorAvatar}"  width="70" height="93" /></td>
+                                <td style="line-height: 28px"> ${schedule.departmentName} </br> ${schedule.professionalTitleName} </td>
 
                                 <td>${schedule.registrationFee}</td>
                                 <td>${schedule.phone}</td>
-                                <td>${schedule.restNum}</td>
+                                <td>${schedule.availableSlots}</td>
                                 <td style="border: 2px solid #eee5e5;"> &nbsp;&nbsp;&nbsp;&nbsp;  ${schedule.remarks}</td>
                                 <td>
                                     <div class="button-group">
-                                        <a class="button border-main bookBtn" data-scheduleId="${schedule.scheduleId}" onclick="book(this,${schedule.scheduleId},${schedule.restNum},${schedule.registrationFee})" style="margin: 10px 0 10px 10px; border-radius: 5px;cursor: pointer;
-                                            <c:if test="${schedule.restNum<=0}">background-color: #bdbdbd;color: #706e6e;border: 2px solid #bdb9b9;</c:if>
+                                        <a class="button border-main bookBtn" data-scheduleId="${schedule.scheduleId}" onclick="book(this,${schedule.scheduleId},${schedule.availableSlots},${schedule.registrationFee})" style="margin: 10px 0 10px 10px; border-radius: 5px;cursor: pointer;
+                                            <c:if test="${schedule.availableSlots<=0}">background-color: #bdbdbd;color: #706e6e;border: 2px solid #bdb9b9;</c:if>
                                         "><span class="icon-edit"></span>
                                             预约</a>
                                     </div>

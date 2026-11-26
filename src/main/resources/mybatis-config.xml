@@ -58,6 +58,6 @@
     <!-- ===========   (加载SQL映射文件) ============ -->
     <mappers>
         <!-- 包扫描的方式批量加载SQL映射文件（推荐） -->
-        <package name="com.ggbond.mapper"/>
+        <package name="com.hospital.persistence.mapper"/>
     </mappers>
 </configuration>

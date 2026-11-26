@@ -1,9 +1,9 @@
-<%@ page import="com.ggbond.pojo.Department" %>
-<%@ page import="com.ggbond.pojo.ProfessionalTitle" %>
-<%@ page import="com.ggbond.service.DepartmentService" %>
-<%@ page import="com.ggbond.service.ProfessionService" %>
-<%@ page import="com.ggbond.pojo.Doctor" %>
-<%@ page import="com.ggbond.service.DoctorService" %>
+<%@ page import="com.hospital.model.entity.Department" %>
+<%@ page import="com.hospital.model.entity.ProfessionalTitle" %>
+<%@ page import="com.hospital.service.DepartmentService" %>
+<%@ page import="com.hospital.service.ProfessionalTitleService" %>
+<%@ page import="com.hospital.model.entity.Doctor" %>
+<%@ page import="com.hospital.service.DoctorService" %>
 <%@ page import="java.util.*" %>
 <%@ page import="java.sql.Date" %><%--
   Created by IntelliJ IDEA.
@@ -44,7 +44,7 @@
                 <%
                     //搜索栏的部门、头衔 数据
                     List<Department> departmentList = new DepartmentService().selectAll();
-                    List<ProfessionalTitle> professionalTitleList = new ProfessionService().selectAll();
+                    List<ProfessionalTitle> professionalTitleList = new ProfessionalTitleService().selectAll();
                     request.setAttribute("departmentList",departmentList);
                     request.setAttribute("professionList", professionalTitleList);
                 %>
@@ -78,11 +78,11 @@
                         <c:forEach var="consultation" items="${consultationList}">
                             <tr>
                                 <td>${consultation.doctorName}</td>
-                                <td style="line-height: 28px;"> ${consultation.departmentName} </br> ${consultation.titleName} </td>
-                                <td>${consultation.fee} </td>
-                                <td><fmt:formatDate value="${consultation.date}" pattern="yyyy年MM月dd日   HH:mm:ss" /></td>
+                                <td style="line-height: 28px;"> ${consultation.departmentName} </br> ${consultation.professionalTitleName} </td>
+                                <td>${consultation.registrationFee} </td>
+                                <td><fmt:formatDate value="${consultation.consultedAt}" pattern="yyyy年MM月dd日   HH:mm:ss" /></td>
 
-<%--                                <td>${consultation.date}</td>--%>
+<%--                                <td>${consultation.consultedAt}</td>--%>
                                 <td>
 
                                 <c:if test="${consultation.isHospitalized==1}">是</c:if>

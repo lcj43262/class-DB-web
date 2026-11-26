@@ -1,9 +1,9 @@
 
-<%@ page import="com.ggbond.service.DepartmentService" %>
-<%@ page import="com.ggbond.pojo.Department" %>
-<%@ page import="com.ggbond.pojo.ProfessionalTitle" %>
+<%@ page import="com.hospital.service.DepartmentService" %>
+<%@ page import="com.hospital.model.entity.Department" %>
+<%@ page import="com.hospital.model.entity.ProfessionalTitle" %>
 <%@ page import="java.util.List" %>
-<%@ page import="com.ggbond.service.ProfessionService" %>
+<%@ page import="com.hospital.service.ProfessionalTitleService" %>
 <%@ page import="java.util.Map" %>
 <%@ page import="java.util.HashMap" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -36,7 +36,7 @@
 
     //获取头衔键值对Map<id,name>
     Map<Integer, String> professionMap = new HashMap<>();
-    List<ProfessionalTitle> professionalTitles = new ProfessionService().selectAll();
+    List<ProfessionalTitle> professionalTitles = new ProfessionalTitleService().selectAll();
     for (ProfessionalTitle professionalTitle:professionalTitles){
         professionMap.put(professionalTitle.getId(),professionalTitle.getTitleName());
     }

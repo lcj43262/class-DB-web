@@ -1,11 +1,11 @@
 
 <%@ page import="java.util.Map" %>
 <%@ page import="java.util.HashMap" %>
-<%@ page import="com.ggbond.pojo.Doctor" %>
+<%@ page import="com.hospital.model.entity.Doctor" %>
 <%@ page import="java.util.List" %>
-<%@ page import="com.ggbond.service.DoctorService" %>
-<%@ page import="com.ggbond.pojo.Department" %>
-<%@ page import="com.ggbond.service.DepartmentService" %>
+<%@ page import="com.hospital.service.DoctorService" %>
+<%@ page import="com.hospital.model.entity.Department" %>
+<%@ page import="com.hospital.service.DepartmentService" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <html>

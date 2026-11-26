@@ -1,8 +1,8 @@
 <%@ page import="java.util.List" %>
-<%@ page import="com.ggbond.pojo.Department" %>
-<%@ page import="com.ggbond.service.DepartmentService" %>
-<%@ page import="com.ggbond.pojo.ProfessionalTitle" %>
-<%@ page import="com.ggbond.service.ProfessionService" %>
+<%@ page import="com.hospital.model.entity.Department" %>
+<%@ page import="com.hospital.service.DepartmentService" %>
+<%@ page import="com.hospital.model.entity.ProfessionalTitle" %>
+<%@ page import="com.hospital.service.ProfessionalTitleService" %>
 
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -135,7 +135,7 @@
                 <%------------------------------------------------------------------------------------------------------------%>
                 <%
                     List<Department> departmentList = new DepartmentService().selectAll();
-                    List<ProfessionalTitle> professionalTitleList = new ProfessionService().selectAll();
+                    List<ProfessionalTitle> professionalTitleList = new ProfessionalTitleService().selectAll();
                     request.setAttribute("departmentList",departmentList);
                     request.setAttribute("professionList", professionalTitleList);
                 %>

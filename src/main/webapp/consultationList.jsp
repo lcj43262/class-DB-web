@@ -1,10 +1,10 @@
 <%@ page import="java.util.Map" %>
 <%@ page import="java.util.HashMap" %>
-<%@ page import="com.ggbond.pojo.Patient" %>
-<%@ page import="com.ggbond.service.PatientService" %>
+<%@ page import="com.hospital.model.entity.Patient" %>
+<%@ page import="com.hospital.service.PatientService" %>
 <%@ page import="java.util.List" %>
-<%@ page import="com.ggbond.pojo.Doctor" %>
-<%@ page import="com.ggbond.service.DoctorService" %>
+<%@ page import="com.hospital.model.entity.Doctor" %>
+<%@ page import="com.hospital.service.DoctorService" %>
 
 
 
