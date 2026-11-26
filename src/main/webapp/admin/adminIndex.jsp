@@ -1,81 +1,39 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="renderer" content="webkit">
-  <title>管理员后台中心</title>
-  <link rel="stylesheet" href="<%=request.getContextPath()%>/css/pintuer.css">
-  <link rel="stylesheet" href="<%=request.getContextPath()%>/css/admin.css">
-  <script src="<%=request.getContextPath()%>/js/jquery.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>管理中心 · 门诊服务平台</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/portal.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin-workspace.css">
+    <script src="${pageContext.request.contextPath}/js/admin-workspace.js" defer></script>
 </head>
-<body style="background-color:#f2f9fd;">
-<div class="header bg-main">
-  <div class="logo margin-big-left fadein-top">
-    <h1><img src="<%=request.getContextPath()%>/<%= request.getSession().getAttribute("avatar") %>" class="radius-circle rotate-hover" height="50" alt="" />管理员后台中心</h1>
-<%--    <div class="head-l"><a class="button button-little bg-green" href="" target="_blank"><span class="icon-home"></span> 前台首页</a> &nbsp;&nbsp;<a href="##" class="button button-little bg-blue"><span class="icon-wrench"></span> 清除缓存</a> &nbsp;&nbsp; </div>--%>
-  </div>
-  <div class="logo margin-big-left fadein-top" style="display: inline-block; vertical-align: middle; margin-left: 20px;">
-    当前时间：<span id="current-time" style="font-weight: bold;"></span>
-  </div>
-</div>
-<div class="leftnav">
-  <div class="leftnav-title"><strong><a href="<%=request.getContextPath()%>/admin/welcome.html" target="right"><span class="icon-list"></span>管理中心</strong></div>
-  <ul style="display:block">
-    <li><a href="<%=request.getContextPath()%>/admin/patientManagement" target="right"><span class="icon-caret-right"></span>患者管理</a></li>
-    <li><a href="<%=request.getContextPath()%>/admin/doctorManagement" target="right"><span class="icon-caret-right"></span>医生管理</a></li>
-    <li><a href="<%=request.getContextPath()%>/rootDepartment" target="right"><span class="icon-caret-right"></span>科室管理</a></li>
-    <li><a href="<%=request.getContextPath()%>/admin/scheduleManagement" target="right"><span class="icon-caret-right"></span>排班管理</a></li>
-    <li><a href="<%=request.getContextPath()%>/admin/announcementManagement" target="right"><span class="icon-caret-right"></span>公告管理</a></li>
-    <li><a href="<%=request.getContextPath()%>/login.jsp"><span class="icon-power-off"></span> 退出登录 </a></li>
-  </ul>
-</div>
-
-<script type="text/javascript">
-  $(function(){
-    $(".leftnav h2").click(function(){
-      $(this).next().slideToggle(200);
-      $(this).toggleClass("on");
-    })
-    $(".leftnav ul li a").click(function(){
-      $("#a_leader_txt").text($(this).text());
-      $(".leftnav ul li a").removeClass("on");
-      $(this).addClass("on");
-    })
-  });
-</script>
-<script type="text/javascript">
-  function displayCurrentTime() {
-    var now = new Date();
-    var hours = now.getHours();
-    var minutes = now.getMinutes();
-    var seconds = now.getSeconds();
-
-    hours = hours < 10 ? '0' + hours : hours;
-    minutes = minutes < 10 ? '0' + minutes : minutes;
-    seconds = seconds < 10 ? '0' + seconds : seconds;
-
-    var currentTime = hours + ':' + minutes + ':' + seconds;
-    document.getElementById('current-time').innerText = currentTime;
-    setTimeout(displayCurrentTime, 1000); // 每秒更新时间
-  }
-
-  window.onload = function() {
-    displayCurrentTime();
-  };
-</script>
-<div class="admin">
-  <iframe scrolling="auto" rameborder="0" src="<%=request.getContextPath()%>/admin/welcome.html" name="right" width="100%" height="100%"></iframe>
+<body class="admin-workspace">
+<header class="management-header">
+    <a class="management-brand" href="${pageContext.request.contextPath}/admin/adminIndex.jsp"><span class="brand-mark" aria-hidden="true"></span><span>门诊服务平台<small>管理中心</small></span></a>
+    <div class="management-account"><span><c:out value="${sessionScope.name}" default="管理员" /></span><span class="management-role">管理员</span><a href="${pageContext.request.contextPath}/logout">退出登录</a></div>
+</header>
+<div class="management-layout">
+    <aside class="management-sidebar">
+        <nav aria-label="管理员导航">
+            <a href="${pageContext.request.contextPath}/admin/welcome.jsp" target="right" data-section="home" aria-current="page">管理首页</a>
+            <p class="management-group">人员管理</p>
+            <a href="${pageContext.request.contextPath}/admin/patientManagement" target="right" data-section="patients">患者管理</a>
+            <a href="${pageContext.request.contextPath}/admin/doctorManagement" target="right" data-section="doctors">医生管理</a>
+            <p class="management-group">门诊配置</p>
+            <a href="${pageContext.request.contextPath}/rootDepartment" target="right" data-section="departments">科室管理</a>
+            <a href="${pageContext.request.contextPath}/admin/scheduleManagement" target="right" data-section="schedules">排班管理</a>
+            <p class="management-group">信息发布</p>
+            <a href="${pageContext.request.contextPath}/admin/announcementManagement" target="right" data-section="announcements">公告管理</a>
+        </nav>
+        <p class="management-sidebar-note">维护基础资料与门诊安排<br>请核对信息后保存。</p>
+    </aside>
+    <main class="management-main">
+        <div class="management-location" aria-label="当前位置"><a href="${pageContext.request.contextPath}/admin/welcome.jsp" target="right">管理中心</a><span aria-hidden="true">/</span><span id="management-section">管理首页</span><span id="management-detail" hidden></span></div>
+        <div class="management-surface"><iframe id="management-frame" name="right" src="${pageContext.request.contextPath}/admin/welcome.jsp" title="管理首页" class="management-frame" data-context="${pageContext.request.contextPath}"></iframe></div>
+    </main>
 </div>
 </body>
-
-
-
-
-
-
-
-
-
-
+</html>

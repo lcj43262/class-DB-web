@@ -1,0 +1,74 @@
+.admin-workspace, .management-page {
+    --green: #285b70;
+    --green-dark: #19485d;
+    --green-pale: #edf3f6;
+    --ink: #293c48;
+    --muted: #74818b;
+    --line: #dfe6ea;
+    --surface: #f5f7f9;
+}
+.admin-workspace { background: #f1f4f6; }
+.management-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 78px; padding: 0 30px; background: #fff; border-bottom: 1px solid var(--line); }
+.management-brand { display: flex; align-items: center; gap: 13px; font-size: 21px; font-weight: 600; color: var(--ink); letter-spacing: 1px; }
+.management-brand:hover { text-decoration: none; }
+.management-brand .brand-mark { width: 38px; height: 38px; }
+.management-brand small { display: inline-block; border-left: 1px solid var(--line); padding-left: 20px; margin-left: 20px; font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.management-account { display: flex; align-items: center; gap: 13px; font-size: 13px; }
+.management-account a { color: var(--muted); margin-left: 10px; }
+.management-role { font-size: 11px; border: 1px solid #c7d6df; color: var(--green); padding: 0 7px; border-radius: 2px; }
+.management-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: calc(100vh - 78px); }
+.management-sidebar { border-right: 1px solid var(--line); background: #fff; padding-top: 18px; }
+.management-sidebar nav a { display: block; padding: 13px 27px; border-left: 3px solid transparent; color: #52616b; }
+.management-sidebar nav a:hover { background: #f7f9fa; text-decoration: none; }
+.management-sidebar nav a[aria-current="page"] { color: var(--green); background: var(--green-pale); border-left-color: var(--green); font-weight: 500; }
+.management-group { font-size: 12px; color: #8a969f; margin: 23px 0 5px; padding: 0 30px; }
+.management-sidebar-note { color: #95a0a9; font-size: 12px; line-height: 1.9; margin: 32px 27px 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+.management-main { min-width: 0; padding: 0 28px 28px; }
+.management-location { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; font-size: 12px; color: #85929b; min-height: 62px; padding: 15px 0; }
+.management-location a { color: #85929b; }
+.management-location #management-section { color: #52616b; }
+.management-location #management-detail::before { content: "/"; padding-right: 11px; }
+.management-surface { background: #fff; border: 1px solid var(--line); }
+.management-frame { display: block; width: 100%; height: 720px; min-height: 680px; border: 0; }
+.management-home { padding: 28px 32px; max-width: 1160px; }
+.management-page-heading { padding-bottom: 24px; border-bottom: 2px solid var(--green); }
+.management-page-heading > p:first-child { color: var(--muted); font-size: 12px; margin: 0 0 4px; }
+.management-page-heading h1 { font-size: 26px; font-weight: 500; margin: 0 0 7px; line-height: 1.5; }
+.management-page-heading > p:last-child { color: var(--muted); font-size: 13px; margin: 0; }
+.management-entry-section { margin-top: 25px; }
+.management-entry-section > h2 { font-size: 13px; font-weight: 500; color: #7a8a96; margin: 0; padding: 10px 15px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.management-entry { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 15px; border-bottom: 1px solid var(--line); }
+.management-entry h3 { font-size: 16px; font-weight: 500; margin: 0 0 4px; }
+.management-entry h3 a { color: var(--ink); }
+.management-entry p { font-size: 12px; color: var(--muted); margin: 0; }
+.entry-link { font-size: 13px; white-space: nowrap; }
+.entry-link span { padding-left: 16px; }
+.management-guidance { margin-top: 27px; padding: 15px 18px; background: var(--surface); border-left: 2px solid #c5d6df; }
+.management-guidance h2 { font-size: 13px; font-weight: 500; margin: 0 0 5px; }
+.management-guidance p { color: var(--muted); font-size: 12px; margin: 0; line-height: 1.9; }
+@media (max-width: 1050px) {
+    .management-layout { grid-template-columns: 180px minmax(0, 1fr); }
+    .management-main { padding-left: 18px; padding-right: 18px; }
+    .management-home { padding: 24px; }
+}
+@media (max-width: 700px) {
+    .management-header { padding: 17px 18px; flex-wrap: wrap; gap: 12px; }
+    .management-brand { font-size: 19px; }
+    .management-brand small { padding-left: 12px; margin-left: 12px; font-size: 12px; }
+    .management-account { margin-left: auto; font-size: 12px; }
+    .management-layout { display: block; }
+    .management-sidebar { border-right: 0; border-bottom: 1px solid var(--line); padding: 0; }
+    .management-sidebar nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .management-group, .management-sidebar-note { display: none; }
+    .management-sidebar nav a { padding: 11px 5px; border-left: 0; border-bottom: 2px solid transparent; font-size: 13px; text-align: center; }
+    .management-sidebar nav a[aria-current="page"] { border-bottom-color: var(--green); }
+    .management-main { padding: 0 10px 20px; }
+    .management-location { min-height: 49px; padding: 12px 5px; }
+    .management-home { padding: 21px 16px; }
+    .management-page-heading h1 { font-size: 23px; }
+    .management-entry { padding: 16px 8px; gap: 15px; align-items: start; }
+    .management-entry h3 { font-size: 15px; }
+    .entry-link { font-size: 12px; padding-top: 3px; }
+    .entry-link span { padding-left: 4px; }
+    .management-entry-section > h2 { padding-left: 8px; }
+}
