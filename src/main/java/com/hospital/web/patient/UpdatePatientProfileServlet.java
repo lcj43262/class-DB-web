@@ -63,6 +63,7 @@ public class UpdatePatientProfileServlet extends HttpServlet {
         //根据idCard修改信息
         Patient newPatient = new Patient(null,idCardNumber,newPasswordHash,null,avatar,phone,email,null);
         new PatientService().updateProfile(newPatient);
+        request.setAttribute("profileSaved", true);
 
         System.out.println("修改成功");
 

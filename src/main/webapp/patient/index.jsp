@@ -25,10 +25,10 @@
         <div class="wrap patient-nav-inner">
             <a href="${pageContext.request.contextPath}/patient/getDoctors" target="right" aria-current="page">医生查询</a>
             <a href="${pageContext.request.contextPath}/patient/getDoctorSchedules" target="right">预约挂号</a>
-            <a href="${pageContext.request.contextPath}/patient/getConsultationList" target="right">就诊记录</a>
-            <a href="${pageContext.request.contextPath}/patient/showBackAccount" target="right">我的账户</a>
-            <a href="${pageContext.request.contextPath}/patient/showBackPatient" target="right">个人资料</a>
-            <a href="${pageContext.request.contextPath}/admin/announcementManagement?identity=patient" target="right">通知公告</a>
+            <a href="${pageContext.request.contextPath}/patient/getConsultationList" target="right" data-service="history">就诊记录</a>
+            <a href="${pageContext.request.contextPath}/patient/showBackAccount" target="right" data-service="account">我的账户</a>
+            <a href="${pageContext.request.contextPath}/patient/showBackPatient" target="right" data-service="profile">个人资料</a>
+            <a href="${pageContext.request.contextPath}/admin/announcementManagement?identity=patient" target="right" data-service="announcements">通知公告</a>
         </div>
     </nav>
 </header>

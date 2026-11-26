@@ -10,9 +10,11 @@
         var page = frame.contentDocument;
         if (!page || !page.body) return;
         var location = frame.contentWindow.location;
+        var service = page.querySelector('[data-patient-service]');
         var activeLink;
         navigation.forEach(function (link) {
-            var matches = new URL(link.href).pathname === location.pathname;
+            var matches = service ? link.dataset.service === service.dataset.patientService
+                    : new URL(link.href).pathname === location.pathname;
             if (matches) {
                 link.setAttribute('aria-current', 'page');
                 activeLink = link;

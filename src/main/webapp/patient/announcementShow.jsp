@@ -1,54 +1,28 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
-<html>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-    <title>公告详情</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f0f0;
-            padding: 20px;
-        }
-        .panel {
-            width: 60%;
-            margin: 50px auto;
-            background-color: #fff;
-            border: 1px solid #ccc;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            padding: 20px;
-        }
-        .panel p {
-            margin-bottom: 10px;
-            font-size: 16px;
-            white-space: pre-line; /* 自动处理换行符 */
-        }
-        .panel .title {
-            font-size: 24px;
-            font-weight: bold;
-            color: #333;
-        }
-        .panel .info {
-            font-size: 14px;
-            color: #666;
-        }
-         .panel {
-             /* 限制宽度，适应实际布局 */
-             max-width: 100%;
-             /* 添加滚动条，防止内容过长时溢出 */
-             overflow-x: auto;
-         }
-        .pre-content {
-            font-size: 1.2em;   /* 设置字体大小 */
-            white-space: pre-wrap; /* 保留换行符 */
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>公告详情 · 门诊服务平台</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/portal.css">
 </head>
 <body>
-<div class="panel">
-        <p class="title">${announcement.title}</p>
-        <p class="info">发布时间：${announcement.creation_time}</p>
-        <p class="info">发布者：${announcement.creator}</p>
-        <pre class="pre-content">${announcement.content}</pre>
-</div>
+<main class="directory-page directory-page--embedded" data-patient-service="announcements">
+    <div class="wrap">
+        <div class="article-toolbar"><a href="${pageContext.request.contextPath}/admin/announcementManagement?identity=patient">← 返回公告列表</a><span>通知公告</span></div>
+        <c:choose>
+            <c:when test="${not empty announcement}">
+                <article class="announcement-article">
+                    <header><h1><c:out value="${announcement.title}" /></h1><p class="article-meta"><span>发布时间：<fmt:formatDate value="${announcement.creation_time}" pattern="yyyy-MM-dd HH:mm" /></span><span>发布者：<c:out value="${announcement.creator}" /></span></p></header>
+                    <div class="article-content"><c:out value="${announcement.content}" /></div>
+                </article>
+            </c:when>
+            <c:otherwise><div class="empty-state"><h1 class="page-heading">公告暂不可用</h1><p>该公告可能已被移除，请返回列表查看其他通知。</p></div></c:otherwise>
+        </c:choose>
+    </div>
+</main>
 </body>
 </html>

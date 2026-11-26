@@ -1,306 +1,60 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: WXZ
-  Date: 2024/7/16
-  Time: 9:40
-  To change this template use File | Settings | File Templates.
---%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="renderer" content="webkit">
-    <title>修改信息</title>
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/pintuer.css">
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/admin.css">
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/css/WXZ.css">
-    <script src="<%=request.getContextPath()%>/js/jquery.js"></script>
-    <script src="<%=request.getContextPath()%>/js/pintuer.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>个人资料 · 门诊服务平台</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/portal.css">
+    <script src="${pageContext.request.contextPath}/js/patient-settings.js" defer></script>
 </head>
 <body>
-<div class="panel admin-panel">
-    <div class="panel-head" id="add"><strong><span class="icon-pencil-square-o"></span>修改个人信息</strong></div>
-    <div class="body-content">
-
-        <form method="post" class="form-x" action="<%=request.getContextPath()%>/patient/modifyPatient" enctype="multipart/form-data">
-            <%--    ----------------------------------------------------------------------------------------------------------        --%>
-            <div class="form-group">
-                <div class="label">
-                    <label>身份证号：</label>
+<main class="directory-page directory-page--embedded" data-patient-service="profile">
+    <div class="wrap">
+        <div class="directory-heading"><h1 class="page-heading">个人资料</h1><p>维护联系方式与登录信息。</p></div>
+        <form id="profile-form" class="settings-form profile-form" data-settings="profile" method="post" action="${pageContext.request.contextPath}/patient/modifyPatient" enctype="multipart/form-data" data-saved="${profileSaved == true}">
+            <section class="settings-section" aria-labelledby="identity-title">
+                <h2 class="section-heading" id="identity-title">基本信息</h2>
+                <div class="profile-identity">
+                    <div class="patient-avatar" aria-label="当前头像">
+                        <span aria-hidden="true">患</span>
+                        <c:if test="${not empty patientBack.avatar and patientBack.avatar != '/images/avatar1.jpg' and patientBack.avatar != '/images/avatar2.jpg'}"><c:url var="patientPhoto" value="${patientBack.avatar}" /></c:if>
+                        <img id="profile-avatar" alt="患者头像" <c:choose><c:when test="${not empty patientPhoto}">src="<c:out value='${patientPhoto}'/>"</c:when><c:otherwise>hidden</c:otherwise></c:choose> onerror="this.hidden=true">
+                    </div>
+                    <div class="profile-upload"><label class="field-label" for="profile-file">更换头像</label><input id="profile-file" type="file" name="avatar" accept="image/jpeg,image/png,image/webp"><p class="directory-note">支持 JPG、PNG、WebP；未选择文件时保留当前头像。</p></div>
                 </div>
-                <div class="field">
-                    <input type="text" class="input w50 in-idCardNumber" value="${patientBack.idCardNumber}" name="idCardNumber" readonly />
-                    <%--                    <div class="tips"></div>--%>
+                <div class="settings-fields">
+                    <label class="field" for="profile-name"><span class="field-label">姓名</span><input class="form-control" id="profile-name" value="<c:out value='${patientBack.name}'/>" readonly></label>
+                    <label class="field" for="profile-id"><span class="field-label">身份证号</span><input class="form-control" id="profile-id" name="idCardNumber" value="<c:out value='${patientBack.idCardNumber}'/>" readonly></label>
                 </div>
-            </div>
-            <%--    ----------------------------------------------------------------------------------------------------------        --%>
-            <div class="form-group">
-                <div class="label">
-                    <label>姓名：</label>
+                <p class="field-note">姓名和身份证号为注册信息，如需更正请联系管理员。</p>
+            </section>
+            <section class="settings-section" aria-labelledby="contact-title">
+                <h2 class="section-heading" id="contact-title">联系方式</h2>
+                <div class="settings-fields">
+                    <label class="field" for="profile-phone"><span class="field-label">联系电话</span><input class="form-control" id="profile-phone" name="phone" type="tel" maxlength="32" autocomplete="tel" value="<c:out value='${patientBack.phone}'/>" required></label>
+                    <label class="field" for="profile-email"><span class="field-label">电子邮箱</span><input class="form-control" id="profile-email" name="email" type="email" maxlength="128" autocomplete="email" value="<c:out value='${patientBack.email}'/>" required></label>
                 </div>
-                <div class="field">
-                    <input type="text" class="input w50" value="${patientBack.name}" name="name" readonly />
-                    <%--                    <div class="tips"></div>--%>
-                </div>
-            </div>
-            <%--    ----------------------------------------------------------------------------------------------------------        --%>
-            <div class="form-group" style="display: flex">
-                <div class="label" style="align-self: center">
-                    <label>头像：</label>
-                </div>
-                <div class="field">
-                    <img src="<%=request.getContextPath()%>${patientBack.avatar}" width="70px" style="width: 70px;">
-                    <input type="file" class="button margin-left in-avatar" id="image1" name="avatar">
-                    <%--                    <img src="<%=request.getContextPath()%>>${patientBack.avatar}" width="70px" height="93px">--%>
-                    <%--                    <input type="file" name="avatar" class="input tips" style="width:25%; float:left;"  value=""  data-toggle="hover" data-place="right" data-image="" />--%>
-                    <%--                    <input type="file" class="button bg-blue margin-left in-avatar" id="image1" value="+ 浏览上传">--%>
-                </div>
-            </div>
-
-            <%--    ----------------------------------------------------------------------------------------------------------        --%>
-
-            <div class="form-group">
-                <div class="label">
-                    <label>电话：</label>
-                </div>
-                <div class="field">
-                    <input type="text" class="input w50 in-phone" name="phone" value="${patientBack.phone}" />
-                </div>
-            </div>
-            <%--    ----------------------------------------------------------------------------------------------------------        --%>
-
-            <div class="form-group">
-                <div class="label">
-                    <label>邮箱：</label>
-                </div>
-                <div class="field">
-                    <input type="text" class="input w50 in-email" name="email" value="${patientBack.email}" />
-                </div>
-            </div>
-            <%--    ----------------------------------------------------------------------------------------------------------        --%>
-
-
-            <%--    ----------------------------------------------------------------------------------------------------------        --%>
-            <div class="form-group">
-                <div class="label">
-                    <label>请输入旧密码：</label>
-                </div>
-                <div class="field">
-                    <input type="password" class="input w50 in-oldPassword"  name="oldPassword" readonly />
-                    <%--                    <div class="tips"></div>--%>
-                </div>
-            </div>
-            <%--    ----------------------------------------------------------------------------------------------------------        --%>
-            <div class="form-group">
-                <div class="label">
-                    <label>请输入新密码：</label>
-                </div>
-                <div class="field">
-                    <input type="password" class="input w50 in-newPassword" name="newPassword" readonly />
-                    <%--                    <div class="tips"></div>--%>
-                </div>
-            </div>
-            <%--    ----------------------------------------------------------------------------------------------------------        --%>
-            <div class="form-group">
-                <div class="label">
-                    <label>请确认新密码：</label>
-                </div>
-                <div class="field">
-                    <input type="password" class="input w50 in-newPassword2"name="newPassword2" readonly />
-                    <%--                    <div class="tips"></div>--%>
-                </div>
-            </div>
-            <%--    ----------------------------------------------------------------------------------------------------------        --%>
-
-            <div class="form-group">
-                <div class="label">
-                    <label>需要修改密码?</label>
-                </div>
-                <div class="field">
-                    <input type="checkbox" name="needChangePassword" class="in-needChange" onchange="checkedChange(this)" style="margin-top: 10px">
-                </div>
-            </div>
-<%--            需要修改密码<input type="checkbox" name="needChangePassword" class="in-needChange" onchange="checkedChange(this)">--%>
-            <%--    ----------------------------------------------------------------------------------------------------------        --%>
-
-            <div class="form-group">
-                <div class="label">
-                    <label></label>
-                </div>
-                <div class="field">
-                    <button class="button bg-main icon-check-square-o" type="submit"> 确认修改</button>
-                </div>
-            </div>
+            </section>
+            <section class="settings-section" aria-labelledby="security-title">
+                <h2 class="section-heading" id="security-title">登录密码</h2>
+                <label class="checkbox-label"><input id="change-password" type="checkbox" name="needChangePassword" value="true" aria-controls="password-fields" aria-expanded="false">修改登录密码</label>
+                <p class="directory-note">仅修改联系方式时，无需填写密码。</p>
+                <fieldset id="password-fields" class="password-fields" hidden disabled>
+                    <legend class="sr-only">修改登录密码</legend>
+                    <label class="field" for="current-password"><span class="field-label">当前密码</span><input class="form-control" id="current-password" name="oldPassword" type="password" autocomplete="current-password" required></label>
+                    <div class="settings-fields">
+                        <label class="field" for="new-password"><span class="field-label">新密码</span><input class="form-control" id="new-password" name="newPassword" type="password" autocomplete="new-password" required></label>
+                        <label class="field" for="repeat-password"><span class="field-label">确认新密码</span><input class="form-control" id="repeat-password" name="newPassword2" type="password" autocomplete="new-password" required></label>
+                    </div>
+                </fieldset>
+                <noscript><p class="directory-note">修改密码及预览头像需启用 JavaScript。</p></noscript>
+            </section>
+            <div class="settings-message form-message ${profileSaved == true ? 'success' : ''}" role="status" tabindex="-1" <c:if test="${profileSaved != true}">hidden</c:if>><c:if test="${profileSaved == true}">个人资料已保存。</c:if></div>
+            <div class="settings-actions"><button class="button" type="submit">保存资料</button><a class="reset-link" href="${pageContext.request.contextPath}/patient/showBackPatient">重新载入</a></div>
         </form>
     </div>
-</div>
-
-<!-- 修改结果提示框 -->
-<div class="toast toast_fail" style="width: 280px;"></div>
-
-
-<script src="<%=request.getContextPath()%>/js/axios.min.js"></script>
-<script>
-
-
-
-    //选择头像后回显
-    const avatar = document.querySelector('.in-avatar')
-    avatar.addEventListener('change',function (e){
-        console.log('选择了头像')
-        const file = e.target.files[0]; // 获取用户选择的文件
-        if (file) {
-            const reader = new FileReader(); // 创建一个FileReader实例
-            reader.readAsDataURL(file); // 读取文件内容并以DataURL的形式表示
-            reader.onload = function(e) {
-                // 当文件读取完成后，执行这里的代码
-                const img = document.querySelector('img');
-                img.src = e.target.result; // 将图片显示在img标签中
-                // img.style.display = 'block'; // 显示图片
-            };
-
-
-        }
-
-    })
-
-
-
-
-    //显示提示框，result为bool值成功或失败，message为提示信息
-    function showToast(result ,message){
-        const toast = document.querySelector('.toast')
-        toast.innerHTML=message
-        if(result===true){  //成功信息
-            toast.classList.add('toast_success')
-            toast.classList.remove('toast_fail')
-        }
-        else{ //失败信息
-            toast.classList.add('toast_fail')
-            toast.classList.remove('toast_success')
-        }
-        toast.style.top = "20px"
-        setTimeout(()=>{
-            toast.style.top = "-100px"
-            // if(result===true){
-            // }
-        },1000)
-
-    }
-
-   // 点击需要修改密码的复选框,密码输入框的状态变化（只读模式+清空内容）
-    function checkedChange(e){
-        console.log('修改密码选择')
-        const oldPassword = document.querySelector('.in-oldPassword')
-        const newPassword = document.querySelector('.in-newPassword')
-        const newPassword2 = document.querySelector('.in-newPassword2')
-        console.log(e.checked)
-        if(e.checked===true){
-            console.log("勾选")
-            oldPassword.readOnly= false
-            newPassword.readOnly= false
-            newPassword2.readOnly = false
-        }
-        else{
-            console.log("取消勾选")
-            oldPassword.readOnly= true
-            newPassword.readOnly= true
-            newPassword2.readOnly = true
-
-            oldPassword.value = ''
-            newPassword.value = ''
-            newPassword2.value = ''
-        }
-    }
-
-    //提交表单（点击提交）
-   document.querySelector('.form-x').addEventListener('submit',function (e){
-       console.log('提交表单')
-       e.preventDefault()
-       const formDOM = document.querySelector('.form-x')
-
-       const oldPassword = document.querySelector('.in-oldPassword')
-       const newPassword = document.querySelector('.in-newPassword')
-       const newPassword2 = document.querySelector('.in-newPassword2')
-       const needChangePassword = document.querySelector('.in-needChange')
-       const phone = document.querySelector('.in-phone')
-       const email = document.querySelector('.in-email')
-       const avatar = document.querySelector('.in-avatar')
-
-       //校验空
-       if(phone.value===''){
-           console.log('请输入电话号码！')
-           showToast(false,'请输入电话号码！')
-           return
-       }else if(email.value===''){
-           console.log('请输入邮箱！')
-           showToast(false,'请输入邮箱！')
-           return
-       }
-
-       if(needChangePassword.checked){
-           if(oldPassword.value===''||newPassword.value===''||newPassword2.value===''){
-               console.log('密码框不能为空！')
-               showToast(false,'密码框不能为空！')
-               return
-           }
-       }
-       //校验两次密码一致性
-       if(newPassword.value!==newPassword2.value){
-           console.log('两次密码不一致！')
-           showToast(false,'两次密码不一致！')
-           return
-       }
-
-       //校验密码
-       if(needChangePassword.checked){
-           const idCardNumber = document.querySelector('.in-idCardNumber')
-           console.log('校验密码，身份证是'+idCardNumber)
-           axios({
-               url: "<%=request.getContextPath()%>/patient/checkPassword",
-               method: 'post',
-               params:{
-                   idCardNumber: idCardNumber.value,
-                   password: oldPassword.value
-               }
-           }).then(        //3. 调用then函数,利用回调接收结果
-               result => {
-                   console.log("结果："+result.data)
-                   if(result.data===true){
-                       //旧密码正确，提交表单
-                       showToast(true, "修改成功！")
-                       setTimeout(()=>{
-                           formDOM.submit()
-                       },1000)
-                       console.log('4')
-                   }else{
-                       //旧密码错误
-                       showToast(false, "旧密码错误！")
-                   }
-
-               }
-           ).catch(	err => {console.log("校验密码请求错误！")})
-       }
-       else{
-           showToast(true, "修改成功！")
-           setTimeout(()=>{
-               formDOM.submit()
-           },1000)
-           setTimeout(()=>{
-               window.location.href = '<%=request.getContextPath()%>/login.jsp'
-           },2000)
-       }
-
-
-
-
-       //提交表单
-       // showToast(true, "修改成功！")
-       // e.submit()
-
-   })
-</script>
+</main>
 </body>
 </html>

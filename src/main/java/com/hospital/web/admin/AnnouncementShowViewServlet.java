@@ -24,7 +24,9 @@ public class AnnouncementShowViewServlet extends HttpServlet {
 
         request.setAttribute("announcement", announcement);
 
-        request.getRequestDispatcher("/admin/announcementShow.jsp").forward(request,response);
+        String view = "1".equals(request.getSession().getAttribute("identity"))
+                ? "/patient/announcementShow.jsp" : "/admin/announcementShow.jsp";
+        request.getRequestDispatcher(view).forward(request,response);
 
 
     }

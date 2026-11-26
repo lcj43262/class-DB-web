@@ -24,6 +24,7 @@ public class AccountBalanceServlet extends HttpServlet {
         if(request.getParameter("deduction")==null){   //充值
             System.out.println("充值中...");
             new PatientService().recharge(idCardNumber,amount);
+            request.setAttribute("accountSaved", true);
             request.getRequestDispatcher("/patient/showBackAccount").forward(request,response);
         }
         else{    //扣费
