@@ -1,0 +1,16 @@
+# Machine-local Java, Maven, Tomcat, MySQL, databases and build output
+.runtime/
+target/
+out/
+
+# IDE metadata
+.idea/
+.vscode/
+*.iml
+
+# Temporary files
+*.log
+*.pid
+~$*
+Thumbs.db
+.DS_Store

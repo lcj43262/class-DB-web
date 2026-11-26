@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ggbond.mapper.HospitalizationMapper">       <!-- 命名空间 -->
+
+
+    <resultMap id="hospitalizationResultMap" type="com.ggbond.pojo.Hospitalization">
+        <!--   result标签映射普通字段，id标签映射主键字段     -->
+        <id property="hospitalizationId" column="hospitalization_id" />
+        <result property="patientId" column="patient_id" />
+        <result property="roomNumber" column="room_number" />
+        <result property="paymentStatus" column="payment_status" />
+        <result property="isInsured" column="is_insured" />
+        <result property="hospitalizationStatus" column="hospitalization_status" />
+    </resultMap>
+
+    <insert id="insertHospitalization" parameterType="com.ggbond.pojo.Hospitalization">
+        insert into hospitalization values(#{hospitalizationId},#{patientId}, #{roomNumber}, #{cost}, #{paymentStatus}, #{isInsured}, #{hospitalizationStatus})
+    </insert>
+
+    <delete id="deleteHospitalization" parameterType="java.lang.Integer">
+        DELETE FROM hospitalization WHERE hospitalization_id = #{hospitalization_id}
+    </delete>
+
+    <select id="selectHospitalizationAll" resultMap="hospitalizationResultMap">
+        SELECT * FROM HOSPITALIZATION
+    </select>
+
+</mapper>

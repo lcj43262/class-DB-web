@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ggbond.mapper.AnnouncementMapper">
+
+    <resultMap id="announcementResultMap" type="com.ggbond.pojo.Announcement">
+        <id property="announcementId" column="announcement_id"/>
+    </resultMap>
+
+    <select id="selectAll" resultType="com.ggbond.pojo.Announcement" resultMap="announcementResultMap">
+        SELECT * FROM ANNOUNCEMENT
+    </select>
+
+    <select id="selectAnnouncementById" resultMap="announcementResultMap">
+        SELECT * FROM ANNOUNCEMENT
+        WHERE announcement_id=#{id}
+    </select>
+
+
+
+    <insert id="insertAnnouncement" parameterType="com.ggbond.pojo.Announcement" >
+        INSERT INTO ANNOUNCEMENT
+            (title, content, creation_time, creator)
+        VALUES
+            (#{title}, #{content}, #{creation_time}, #{creator})
+    </insert>
+
+    <update id="updateAnnouncement" parameterType="com.ggbond.pojo.Announcement">
+        UPDATE ANNOUNCEMENT
+        SET title=#{title}, content=#{content}, creation_time=#{creation_time}, creator=#{creator}
+        WHERE announcement_id=#{announcementId}
+    </update>
+
+    <delete id="deleteAnnouncement" parameterType="java.lang.Integer">
+        DELETE FROM ANNOUNCEMENT
+        WHERE announcement_id=#{id}
+    </delete>
+
+</mapper>

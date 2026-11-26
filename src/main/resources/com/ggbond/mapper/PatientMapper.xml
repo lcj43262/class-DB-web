@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ggbond.mapper.PatientMapper">       <!-- 命名空间 -->
+
+
+    <resultMap id="patientResultMap" type="com.ggbond.pojo.Patient">
+        <!--   result标签映射普通字段，id标签映射主键字段     -->
+        <id property="patientId" column="patient_id" />
+        <result property="idCardNumber" column="id_card_number" />
+    </resultMap>
+
+    <select id="selectPatientCountByIdCard" resultType="java.lang.Integer">
+        select count(patient_id) from patients where id_card_number=#{idCardNumber}
+    </select>
+
+    <insert id="addPatient">
+        insert into patients values(null, #{idCardNumber}, #{password}, #{name}, #{avatar}, #{phone},#{email}, #{balance})
+    </insert>
+    <update id="modifyPatient">
+        update patients
+        <set>
+            <if test="phone!=''">
+                phone=#{phone},
+            </if>
+            <if test="email!=''">
+                email=#{email},
+            </if>
+            <if test="avatar!=null">
+                avatar=#{avatar},
+            </if>
+            <if test="password!=null and password!=''">
+                password=#{password}
+            </if>
+        </set>
+        where id_card_number=#{idCardNumber}
+    </update>
+
+<!--    充值、扣钱   -->
+    <update id="recharge">
+        update patients set balance=balance+#{amount} where id_card_number=#{idCardNumber}
+    </update>
+    <update id="deduction">
+        update patients set balance=balance-#{amount} where id_card_number=#{idCardNumber}
+    </update>
+
+
+    <select id="getByIdCardNumber" resultMap="patientResultMap">
+        select * from patients where id_card_number=#{idCardNumber}
+    </select>
+
+
+    <insert id="insertPatient" parameterType="com.ggbond.pojo.Patient">
+        INSERT INTO patients(patient_id,id_card_number,password,name,avatar,phone,email,balance)
+        VALUES (#{patientId},#{idCardNumber}, #{password}, #{name}, #{avatar}, #{phone}, #{email},#{balance})
+    </insert>
+
+    <select id="selectPatientsAll" resultMap="patientResultMap">
+        SELECT * FROM PATIENTS
+    </select>
+
+
+
+    <delete id="deletePatient" parameterType="java.lang.Integer">
+        DELETE FROM patients WHERE patient_id = #{patient_id}
+    </delete>
+
+    <select id="selectAll" resultMap="patientResultMap">
+        SELECT * FROM PATIENTS
+    </select>
+
+    <select id="selectById" resultMap="patientResultMap">
+        SELECT * FROM PATIENTS
+        WHERE patient_id=#{id}
+    </select>
+
+    <update id="updatePatient" parameterType="com.ggbond.pojo.Patient">
+        UPDATE PATIENTS
+        SET id_card_number=#{idCardNumber}, password=#{password}, avatar=#{avatar}, name=#{name}, phone=#{phone}, email=#{email}, balance=#{balance}
+        WHERE patient_id=#{patientId}
+    </update>
+
+    <delete id="deletePatientCxt" parameterType="java.lang.Integer">
+        DELETE FROM PATIENTS
+        WHERE patient_id=#{id}
+    </delete>
+
+    <insert id="insertPatientCxt" parameterType="com.ggbond.pojo.Patient" >
+        INSERT INTO PATIENTS
+            (id_card_number, password, avatar, name, phone, email, balance)
+        VALUES
+            (#{idCardNumber}, #{password}, #{avatar}, #{name}, #{phone}, #{email}, #{balance})
+    </insert>
+
+
+
+
+
+
+</mapper>
