@@ -17,6 +17,7 @@ public class PatientDeleteServlet extends HttpServlet {
         Integer id = new Integer(idValue);
         PatientManagementService patientManageService = new PatientManagementService();
         patientManageService.deletePatientCxt(id);
+        request.getSession().setAttribute("peopleNotice", "患者已删除。");
         response.sendRedirect(request.getContextPath()+"/admin/patientManagement");
     }
 }

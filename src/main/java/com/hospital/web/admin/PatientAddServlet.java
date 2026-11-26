@@ -66,6 +66,7 @@ public class PatientAddServlet extends HttpServlet {
 
         PatientManagementService patientService = new PatientManagementService();
         patientService.addPatient(patient);
+        request.getSession().setAttribute("peopleNotice", "患者已新增。");
 
         response.sendRedirect(request.getContextPath()+"/admin/patientManagement");
 

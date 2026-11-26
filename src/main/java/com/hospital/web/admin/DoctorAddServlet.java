@@ -112,6 +112,7 @@ public class DoctorAddServlet extends HttpServlet {
 
         DoctorManagementService doctorService = new DoctorManagementService();
         doctorService.addDoctor(doctor);
+        request.getSession().setAttribute("peopleNotice", "医生已新增。");
 
         response.sendRedirect(request.getContextPath()+"/admin/doctorManagement");
     }

@@ -79,6 +79,7 @@ public class DoctorEditServlet extends HttpServlet {
 
         DoctorManagementService doctorService = new DoctorManagementService();
         doctorService.editDoctor(doctor);
+        request.getSession().setAttribute("peopleNotice", "医生资料已保存。");
 
         response.sendRedirect(request.getContextPath()+"/admin/doctorManagement");
 

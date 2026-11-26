@@ -10,6 +10,8 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
+import java.util.stream.Collectors;
+import com.hospital.web.support.AdminPeopleViews;
 
 @WebServlet("/admin/patientManagement")
 public class PatientManagementServlet extends HttpServlet {
@@ -24,7 +26,11 @@ public class PatientManagementServlet extends HttpServlet {
 //            patient.setPassword(patient.getPassword());
 //            patientList.set(i,patient);
 //        }
-        request.setAttribute("patientList", patientList);
+        String query = request.getParameter("q");
+        request.setAttribute("peopleTotal", patientList.size());
+        request.setAttribute("patientList", patientList.stream().filter(patient -> AdminPeopleViews.matches(query,
+                patient.getName(), patient.getIdCardNumber(), patient.getPhone())).collect(Collectors.toList()));
+        AdminPeopleViews.notice(request);
         request.getRequestDispatcher("/admin/patientManage.jsp").forward(request,response);
     }
 }

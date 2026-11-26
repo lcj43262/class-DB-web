@@ -19,6 +19,7 @@ public class DoctorEditViewServlet extends HttpServlet {
         Integer _id = new Integer(id);
         Doctor doctor = new DoctorManagementService().selectById(_id);
         request.setAttribute("doctor", doctor);
+        com.hospital.web.support.AdminPeopleViews.doctorOptions(request);
         request.getRequestDispatcher("/admin/doctorEdit.jsp").forward(request,response);
     }
 }

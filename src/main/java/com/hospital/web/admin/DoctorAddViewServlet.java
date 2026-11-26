@@ -11,6 +11,7 @@ import java.io.IOException;
 public class DoctorAddViewServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        com.hospital.web.support.AdminPeopleViews.doctorOptions(request);
         request.getRequestDispatcher("/admin/doctorAdd.jsp").forward(request,response);
     }
 }
