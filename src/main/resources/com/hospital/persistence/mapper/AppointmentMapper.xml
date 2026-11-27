@@ -17,7 +17,7 @@
 
 
     <select id="selectAll" resultMap="appointmentsResultMap">
-        select * from appointments;
+        select * from appointments
     </select>
 
     <insert id="add">

@@ -17,7 +17,7 @@
     </select>
 
     <insert id="addPatient">
-        insert into patients values(null, #{idCardNumber}, #{password}, #{name}, #{avatar}, #{phone},#{email}, #{balance})
+        insert into patients (id_card_number,password,name,avatar,phone,email,balance) values(#{idCardNumber}, #{password}, #{name}, #{avatar}, #{phone},#{email}, #{balance})
     </insert>
     <update id="updateProfile">
         update patients
@@ -53,8 +53,8 @@
 
 
     <insert id="insertPatient" parameterType="com.hospital.model.entity.Patient">
-        INSERT INTO patients(patient_id,id_card_number,password,name,avatar,phone,email,balance)
-        VALUES (#{patientId},#{idCardNumber}, #{password}, #{name}, #{avatar}, #{phone}, #{email},#{balance})
+        INSERT INTO patients(id_card_number,password,name,avatar,phone,email,balance)
+        VALUES (#{idCardNumber}, #{password}, #{name}, #{avatar}, #{phone}, #{email},#{balance})
     </insert>
 
     <select id="selectPatientsAll" resultMap="patientResultMap">

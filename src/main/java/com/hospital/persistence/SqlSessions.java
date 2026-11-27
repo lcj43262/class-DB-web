@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.Properties;
 import org.apache.ibatis.io.Resources;
 import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
@@ -18,13 +19,23 @@ public final class SqlSessions {
 
     static {
         try (Reader configuration = Resources.getResourceAsReader("mybatis-config.xml")) {
-            SESSION_FACTORY = new SqlSessionFactoryBuilder().build(configuration);
+            SESSION_FACTORY = new SqlSessionFactoryBuilder().build(configuration, connectionOverrides());
         } catch (IOException failure) {
             throw new ExceptionInInitializerError(failure);
         }
     }
 
     private SqlSessions() { }
+
+    private static Properties connectionOverrides() {
+        Properties properties = new Properties();
+        for (String name : new String[]{"driver", "url", "username", "password"}) {
+            String value = System.getProperty("jdbc." + name);
+            if (value == null) value = System.getenv("HOSPITAL_DB_" + name.toUpperCase(java.util.Locale.ROOT));
+            if (value != null && !value.trim().isEmpty()) properties.setProperty("jdbc." + name, value);
+        }
+        return properties;
+    }
 
     public static SqlSessions current() { return INSTANCE; }
 

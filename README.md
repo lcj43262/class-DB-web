@@ -1,17 +1,19 @@
 # class-DB-web
 
-医院管理系统，提供患者、医生和管理员三个角色，包含医生查询、预约挂号、就诊记录、账户、排班和公告等功能。
+门诊服务平台，提供患者、医生和管理员三个角色，包含医生查询、预约挂号、就诊记录、账户、科室、排班和公告功能。后端使用国产 OceanBase 社区版的 MySQL 兼容租户，Web 与数据库通过 Docker Compose 部署。
 
-## 启动和停止
+## 启动与停止
 
-在 Windows 文件管理器中双击：
+需要支持 Linux 容器的 Docker Engine 或 Docker Desktop，以及 Docker Compose v2。建议为 Docker 分配至少 8 GB 内存，预留 20 GB 磁盘空间。首次构建需要网络下载基础镜像和 Maven 依赖。
 
-- `start-local.cmd`：启动本项目的 MySQL 和 Tomcat，首次运行自动初始化演示数据库。
-- `stop-local.cmd`：停止本项目启动的两个进程，保留数据库数据。
-- `rebuild-local.cmd`：修改代码或页面后，重新编译、部署并启动。
-- `build-local.cmd`：只编译并生成 WAR，不启动服务。
+在项目根目录执行：
 
-访问地址：<http://localhost:8080/ggbond/login.jsp>。
+```sh
+docker compose up -d --build --wait --wait-timeout 300
+docker compose ps
+```
+
+访问 <http://localhost:8080/ggbond/login.jsp>。
 
 | 身份 | 演示账号 | 密码 |
 | --- | --- | --- |
@@ -19,44 +21,65 @@
 | 医生 | `10001` | `Demo123!` |
 | 患者 | `110101199001011234` | `Demo123!` |
 
-登录时选择对应身份，并输入页面显示的验证码。初始化数据为本地演示数据。
+选择对应身份，并输入页面验证码。所有初始化账号和数据均为本地演示用途。
 
-MySQL 端口为 `3306`，Tomcat 端口为 `8080`，启动前需确保端口未被占用。
+Windows 可双击 `start-local.cmd` 启动、`rebuild-local.cmd` 重新构建部署、`stop-local.cmd` 停止。脚本优先调用已安装的 Docker；本机另外支持名为 `class-db-docker` 的 WSL Docker 环境。其他电脑使用 Docker Desktop 即可，无需复制本机 `.runtime`。
 
-## 目录说明
+停止并保留数据库与上传头像：
 
-```text
-class-DB-web/
-├── pom.xml                    Maven 项目配置
-├── src/main/java/             Java 源码
-├── src/main/resources/        数据库连接和 MyBatis 映射
-├── src/main/webapp/            JSP、CSS、JavaScript、图片
-├── src/test/java/             分页、查询参数、映射配置和密码校验测试
-├── local/                     初始化 SQL 和本地数据库客户端配置
-├── scripts/                   构建、启动和停止脚本
-├── .runtime/                  本机工具、依赖缓存、数据库和构建结果
-└── *.cmd                      Windows 双击入口
+```sh
+docker compose down
 ```
 
-`.runtime` 为本机运行环境，不纳入 Git。`mysql-data` 保存运行数据。项目路径应避免中文，以兼容 MySQL 5.7。
+不要添加 `-v`，该参数会删除持久化数据卷。再次启动会复用原有数据，不重新导入演示数据。
 
-Java 包按职责划分：`com.hospital.web` 处理请求并按角色组织；`service` 处理业务；`persistence` 管理数据库会话和映射；`model.entity` 定义实体，`model.query` 定义查询条件，`model.view` 定义组合查询结果；`support` 提供通用工具。
+## 环境与配置
 
-## 开发环境
-
-| 组件 | 当前版本 |
+| 组件 | 配置 |
 | --- | --- |
-| JDK | Zulu OpenJDK 8u452 |
-| Maven | 3.9.16 |
-| Tomcat | 9.0.124 |
-| MySQL | 5.7.44 |
-| 数据访问 | MyBatis 3.5.14 |
+| Web | Java 8、Servlet/JSP、Tomcat 9 |
+| 构建 | Maven，多阶段 Dockerfile |
+| 数据访问 | MyBatis 3.5.14、JDBC MySQL 协议驱动 |
+| 国产数据库 | OceanBase 社区版 4.2.5.5 LTS，MySQL 兼容租户 `test` |
 | 编码 | UTF-8；数据库 utf8mb4 |
+| 端口 | Web `127.0.0.1:8080`；数据库 `127.0.0.1:2881` |
 
-脚本只为自身进程设置 Java 环境，不修改系统全局 `JAVA_HOME` 或 `PATH`。数据库连接位于 `src/main/resources/jdbc.properties`，初始化 SQL 位于 `local/init-demo.sql`。首次启动完成后不会每次重新导入演示数据。
+数据库镜像在 `compose.yaml` 中固定为已验证的摘要。虽然 JDBC URL 使用 `jdbc:mysql` 协议，服务端是 OceanBase，不是 MySQL Server。可通过以下查询核实：
 
-执行 `build-local.cmd -RunTests` 可运行单元测试并构建；本地演示数据库启动后，可使用 Maven 参数 `-Dhospital.integration=true test` 额外执行数据库只读集成测试。
+```sh
+docker compose exec database sh -c 'MYSQL_PWD="$OB_TENANT_PASSWORD" obclient -h127.0.0.1 -P2881 -uroot@test -Dhospital -e "SELECT VERSION(); SHOW TABLES;"'
+```
 
-构建结果为 `.runtime/build/hospital-1.0-SNAPSHOT.war`；应用实际部署在 `.runtime/apache-tomcat-9.0.124/webapps/ggbond`。请修改 `src` 中的文件，再执行重新构建，不要直接修改部署目录。
+`local/init-demo.sql` 建立 10 张业务表及演示数据。`compose.yaml` 配置数据库租户、应用账号、容器网络、健康检查和数据卷；Web 等待数据库就绪后启动。数据库进程内存上限为 6 GB，业务租户分配 3 GB，以满足重启时的日志回放。命名卷保存数据库、部署配置和上传图片。数据库使用固定的容器内网地址，避免重新创建容器后部署配置中的地址失效。
 
-其他电脑使用双击脚本前，需在 `.runtime` 中准备 `zulu8.86.0.25-ca-jdk8.0.452-win_x64`、`apache-maven-3.9.16`、`apache-tomcat-9.0.124` 和 `mysql-5.7.44-winx64`。也可使用自行安装的 Java 8 和 Maven 构建，导入 `local/init-demo.sql`、调整数据库连接后，将 WAR 部署到 Tomcat 的 `/ggbond` 路径。
+应用连接默认配置位于 `src/main/resources/jdbc.properties`。容器通过 `HOSPITAL_DB_URL`、`HOSPITAL_DB_USERNAME`、`HOSPITAL_DB_PASSWORD` 覆盖连接配置；也可通过对应的 `jdbc.url`、`jdbc.username`、`jdbc.password` JVM 属性覆盖。
+
+本地演示数据库应用账号为 `hospital_app@test`，密码为 `HospitalLocal123!`。这些配置只适用于课程本地演示。
+
+## 构建与测试
+
+仅构建 Web 镜像：
+
+```sh
+docker compose build web
+```
+
+有 Java 8 和 Maven 时，也可执行 `mvn package` 运行单元测试并生成 `.runtime/build/hospital-1.0-SNAPSHOT.war`。数据库容器启动后执行 `mvn -Dhospital.integration=true test`，额外运行针对 OceanBase 的集成测试。本机已准备 Maven 的环境可使用 `build-local.cmd -RunTests`。
+
+查看运行日志：
+
+```sh
+docker compose logs --tail=100 database web
+```
+
+## 目录
+
+- `src/main/java`：按请求处理、业务服务、持久化、实体及查询结果组织的 Java 源码。
+- `src/main/resources`：JDBC 连接、MyBatis 配置与 SQL 映射。
+- `src/main/webapp`：JSP、CSS、JavaScript 和图片。
+- `src/test`：单元测试、路由测试与数据库集成测试。
+- `local/init-demo.sql`：OceanBase 演示库初始化脚本。
+- `Dockerfile`、`compose.yaml`：容器构建与部署配置。
+- `scripts`、`*.cmd`：Windows 构建及容器启动入口。
+
+`.runtime` 保存本机工具、镜像运行环境、缓存和构建产物，不纳入 Git，也不需要提交。

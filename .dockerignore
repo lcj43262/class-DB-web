@@ -1,0 +1,8 @@
+.git
+.runtime
+target
+out
+.idea
+.vscode
+*.log
+*.pid

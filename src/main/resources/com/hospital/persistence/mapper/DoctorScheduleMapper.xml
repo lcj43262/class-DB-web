@@ -57,7 +57,7 @@
 </resultMap>
 
     <insert id="insertDoctorSchedule">
-        insert into doctor_schedule values (null,#{doctorId},#{date},#{departmentId},#{isAvailable},#{visitCount},#{remarks})
+        insert into doctor_schedule (doctor_id,date,department_id,is_available,visit_count,remarks) values (#{doctorId},#{date},#{departmentId},#{isAvailable},#{visitCount},#{remarks})
     </insert>
 
     <select id="selectScheduleAll" resultMap="doctorScheduleResultMap">
@@ -84,7 +84,7 @@
             departments.department_name
         <include refid="appointmentCondition"/>
         order by doctor_schedule.date
-        limit #{startIndex},#{pageSize}
+        limit #{pageSize} offset #{startIndex}
     </select>
 
     <select id="getCountWithConditions" resultType="java.lang.Integer">
@@ -92,7 +92,7 @@
     </select>
 
     <select id="selectWithPage" resultMap="doctorScheduleResultMap">
-        select * from doctor_schedule limit #{startIndex},#{pageSize}
+        select * from doctor_schedule limit #{pageSize} offset #{startIndex}
     </select>
 
 </mapper>

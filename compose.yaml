@@ -1,0 +1,71 @@
+name: class-db-web
+services:
+  database:
+    image: oceanbase/oceanbase-ce:4.2.5-lts@sha256:fa9a603a898447a56454a4c5b16e11ddf93cef6a0749947e0b4634638eea0eb5
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    environment:
+      MODE: MINI
+      OB_MEMORY_LIMIT: 6G
+      OB_SYSTEM_MEMORY: 1G
+      OB_DATAFILE_SIZE: 2G
+      OB_LOG_DISK_SIZE: 5G
+      OB_TENANT_NAME: test
+      OB_DATABASE: hospital
+      OB_TENANT_MEMORY_SIZE: 3G
+      OB_TENANT_LOG_DISK_SIZE: 2G
+      OB_TENANT_MIN_CPU: "1"
+      OB_TENANT_PASSWORD: HospitalRootLocal123!
+      OB_SYS_PASSWORD: HospitalSysLocal123!
+      OB_SERVER_IP: 172.29.68.10
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:2881:2881"
+    volumes:
+      - course-data:/root/ob
+      - course-config:/root/.obd/cluster
+      - ./local/init-demo.sql:/root/boot/init.d/10-hospital.sql:ro
+    networks:
+      default:
+        ipv4_address: 172.29.68.10
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$OB_TENANT_PASSWORD obclient -h127.0.0.1 -P2881 -uroot@test -Dhospital -e 'SELECT COUNT(*) FROM patients' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      start_period: 120s
+      retries: 60
+    restart: unless-stopped
+  web:
+    build: .
+    image: class-db-web:oceanbase
+    environment:
+      HOSPITAL_DB_URL: jdbc:mysql://database:2881/hospital?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+      HOSPITAL_DB_USERNAME: hospital_app@test
+      HOSPITAL_DB_PASSWORD: HospitalLocal123!
+      JAVA_OPTS: -Dfile.encoding=UTF-8 -Duser.timezone=Asia/Shanghai
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - uploaded-images:/usr/local/tomcat/webapps/ggbond/images/uploads
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/ggbond/login.jsp"]
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 30
+    restart: unless-stopped
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.29.68.0/24
+volumes:
+  course-data:
+  course-config:
+  uploaded-images:

@@ -44,7 +44,7 @@
     </select>
 
     <insert id="addDoctor">
-        insert into doctors values(#{doctorId}, #{jobNumber}, #{password}, #{name}, #{avatar}, #{phone},#{email}, #{introduction}, #{registrationFee}, #{entryDate}, #{departmentId}, #{professionalTitleId});
+        insert into doctors (job_number,password,name,avatar,phone,email,introduction,registration_fee,entry_date,department_id,professional_title_id) values(#{jobNumber}, #{password}, #{name}, #{avatar}, #{phone},#{email}, #{introduction}, #{registrationFee}, #{entryDate}, #{departmentId}, #{professionalTitleId})
     </insert>
 
     <select id="selectAll" resultMap="doctorResultMap">
@@ -63,7 +63,7 @@
         select count(*) from doctors
     </select>
     <select id="selectWithPage" resultMap="doctorResultMap">
-        select * from doctors limit #{startIndex},#{pageSize}
+        select * from doctors limit #{pageSize} offset #{startIndex}
     </select>
 
 
@@ -106,7 +106,7 @@
     <select id="selectWithConditions" resultMap="doctorResultMap">
         select * from doctors
         <include refid="doctorCondition"/>
-        limit #{startIndex},#{pageSize}
+        limit #{pageSize} offset #{startIndex}
     </select>
     <select id="getCountWithConditions" resultType="java.lang.Integer">
         select count(*) from doctors

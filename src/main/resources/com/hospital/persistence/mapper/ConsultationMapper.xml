@@ -30,7 +30,7 @@
 
 
     <select id="selectAll" resultMap="ConsultationResultMap">
-        select * from consultation;
+        select * from consultation
     </select>
 
     <!--  条件查询患者的就诊记录  -->

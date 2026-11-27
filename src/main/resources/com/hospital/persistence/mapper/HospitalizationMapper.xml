@@ -17,7 +17,7 @@
     </resultMap>
 
     <insert id="insertHospitalization" parameterType="com.hospital.model.entity.Hospitalization">
-        insert into hospitalization values(#{hospitalizationId},#{patientId}, #{roomNumber}, #{cost}, #{paymentStatus}, #{isInsured}, #{hospitalizationStatus})
+        insert into hospitalization (patient_id,room_number,cost,payment_status,is_insured,hospitalization_status) values(#{patientId}, #{roomNumber}, #{cost}, #{paymentStatus}, #{isInsured}, #{hospitalizationStatus})
     </insert>
 
     <delete id="deleteHospitalization" parameterType="java.lang.Integer">

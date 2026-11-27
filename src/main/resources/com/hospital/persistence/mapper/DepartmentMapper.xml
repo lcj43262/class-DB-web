@@ -30,10 +30,9 @@
         select *from departments where department_level=1;
     </select>
 
-    <select id="add">
+    <insert id="add">
         insert into departments (department_name,department_pid,department_level,department_description) values (#{departmentName},#{departmentPid},#{departmentLevel},#{departmentDescription})
-
-    </select>
+    </insert>
     <select id="findSonDepartment" resultMap="departmentResultMap">
         select *from departments where department_pid=#{fatherId}
     </select>

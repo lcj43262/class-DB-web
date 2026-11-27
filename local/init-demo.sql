@@ -1,11 +1,9 @@
--- Local demonstration database reconstructed from the Java models and mappings.
+-- OceanBase MySQL-compatible tenant: hospital demonstration schema.
 -- These are fictional records, not the missing original hospital database.
 SET NAMES utf8mb4;
 CREATE DATABASE IF NOT EXISTS hospital CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER IF NOT EXISTS 'hospital_app'@'127.0.0.1' IDENTIFIED BY 'HospitalLocal123!';
-CREATE USER IF NOT EXISTS 'hospital_app'@'localhost' IDENTIFIED BY 'HospitalLocal123!';
-GRANT ALL PRIVILEGES ON hospital.* TO 'hospital_app'@'127.0.0.1';
-GRANT ALL PRIVILEGES ON hospital.* TO 'hospital_app'@'localhost';
+CREATE USER IF NOT EXISTS 'hospital_app'@'%' IDENTIFIED BY 'HospitalLocal123!';
+GRANT ALL PRIVILEGES ON hospital.* TO 'hospital_app'@'%';
 USE hospital;
 
 CREATE TABLE IF NOT EXISTS admins (
@@ -92,4 +90,3 @@ INSERT IGNORE INTO appointments VALUES
 (1,1,1,TIMESTAMP(DATE_ADD(CURDATE(),INTERVAL 1 DAY),'09:00:00'),'booked');
 INSERT IGNORE INTO consultation VALUES
 (1,1,1,TIMESTAMP(CURDATE(),'09:00:00'),1,0,'演示就诊记录：请遵医嘱，按时复诊。');
-ALTER USER 'root'@'localhost' IDENTIFIED BY 'HospitalRootLocal123!';
